@@ -4,7 +4,7 @@
 :root {
   /* Modern editorial color palette - Expressive, vibrant, memorable */
   --color-purple: #340458;
-  --color-purple-light: #5A0A85;
+  --color-purple-light: #4A0070;
   --color-purple-dark: #1F0335;
   --color-turquoise: #14CBC8;
   --color-turquoise-dark: #10A8A6;
@@ -16,6 +16,8 @@
   --color-lavender-dark: #E6DEFF;
   --color-white: #FFFFFF;
   --color-gray-light: #F8F7FB;
+  --color-blue: #004d8a;
+  --color-blue-dark: #170b2a;
 
   /* Semantic tokens - Editorial structure */
   --color-background: var(--color-lavender);
@@ -37,7 +39,7 @@
 @theme inline {
   /* Extend Tailwind with Pasito editorial colors */
   --color-purple: #340458;
-  --color-purple-light: #5A0A85;
+  --color-purple-light: #4A0070;
   --color-purple-dark: #1F0335;
   --color-turquoise: #14CBC8;
   --color-turquoise-dark: #10A8A6;

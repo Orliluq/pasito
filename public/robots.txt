@@ -1,0 +1,8 @@
+# Robots.txt para Pasito
+# Permitir indexación de todas las páginas
+
+User-agent: *
+Allow: /
+
+# Sitemap (actualizar URL cuando se despliegue)
+Sitemap: https://pasito.example.com/sitemap.xml

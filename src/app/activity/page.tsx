@@ -16,7 +16,7 @@ import { CheckIcon, InfoIcon } from '@/components/icons';
 
 /**
  * Activity Page - Recorrido guiado de Pasito
- * 
+ *
  * Implementa las 4 etapas del recorrido:
  * 1. Conocer los requisitos
  * 2. Completar el formulario
@@ -27,7 +27,7 @@ import { CheckIcon, InfoIcon } from '@/components/icons';
 export default function ActivityPage() {
   const router = useRouter();
   const mainRef = useRef<HTMLElement>(null);
-  
+
   const {
     stage,
     formData,
@@ -57,7 +57,7 @@ export default function ActivityPage() {
   return (
     <>
       <SkipLink />
-      
+
       <div className="min-h-screen flex flex-col">
         {/* Header */}
         <header className="py-5 px-4 md:px-8 border-b-2 border-[var(--color-purple)] bg-white">
@@ -67,7 +67,7 @@ export default function ActivityPage() {
               <Link href="/" className="flex items-center gap-3 no-underline">
                 <Image
                   src="/images/alpi.png"
-                  alt="Alpi, tu guía amigable que te acompaña paso a paso."
+                  alt="Alpi te acompaña durante el recorrido"
                   width={48}
                   height={48}
                   loading="eager"
@@ -105,6 +105,7 @@ export default function ActivityPage() {
           id="main-content"
           className="flex-1 px-4 py-8 md:py-12"
           tabIndex={-1}
+          aria-label="Contenido del recorrido guiado"
         >
           <div className="max-w-3xl mx-auto">
             {/* Anuncio de cambio de etapa para lectores de pantalla */}

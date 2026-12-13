@@ -43,3 +43,7 @@ node_modules/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated local audio test artifacts
+test-response.json
+test.mp3

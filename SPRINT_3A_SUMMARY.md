@@ -1,7 +1,7 @@
 # Sprint 3A: Integración de Amazon Polly - Resumen Ejecutivo
 
-**Fecha de completación:** [Fecha actual]  
-**Estado:** ✅ Implementación completada  
+**Fecha de completación:** [Fecha actual]
+**Estado:** ✅ Implementación completada
 **Desarrollador:** Orli Dum
 
 ---
@@ -40,8 +40,8 @@ Integrar Amazon Polly para proporcionar narración de audio accesible en todas l
 - Timeout de 10 segundos
 - Convierte audio a base64 data URL
 - Manejo completo de errores (400, 500, 504)
-- Cache headers configurados
-- Runtime Node.js explícito
+- Cache headers: `no-store` para evitar cache en Next.js 16
+- Compatible con `cacheComponents` de Next.js 16
 - Responde 405 a métodos no permitidos
 
 ### 2. Componente de Audio
@@ -122,27 +122,27 @@ Integrar Amazon Polly para proporcionar narración de audio accesible en todas l
 
 ## 🔒 Seguridad Implementada
 
-✅ **Whitelist de IDs:** Solo se aceptan 5 IDs predefinidos  
-✅ **No texto arbitrario:** Cliente nunca envía el texto completo  
-✅ **Default credential provider chain:** No credenciales hardcoded  
-✅ **Sin variables NEXT_PUBLIC:** Polly se ejecuta solo en servidor  
-✅ **Validación de requests:** Content-Type, estructura JSON  
-✅ **Timeouts:** 10 segundos máximo por request  
-✅ **Error handling:** Mensajes genéricos al cliente (no expone internals)  
-✅ **Cache apropiado:** 1 hora para audio generado  
+✅ **Whitelist de IDs:** Solo se aceptan 5 IDs predefinidos
+✅ **No texto arbitrario:** Cliente nunca envía el texto completo
+✅ **Default credential provider chain:** No credenciales hardcoded
+✅ **Sin variables NEXT_PUBLIC:** Polly se ejecuta solo en servidor
+✅ **Validación de requests:** Content-Type, estructura JSON
+✅ **Timeouts:** 10 segundos máximo por request
+✅ **Error handling:** Mensajes genéricos al cliente (no expone internals)
+✅ **Cache apropiado:** 1 hora para audio generado
 
 ---
 
 ## ♿ Accesibilidad Implementada
 
-✅ **Nunca auto-play:** Usuario inicia voluntariamente  
-✅ **Texto siempre visible:** Audio es complementario  
-✅ **Controles de teclado:** Tab, Enter, Espacio  
-✅ **ARIA completo:** Labels, live regions, busy states  
-✅ **Estados claros:** Iconos + texto descriptivo  
-✅ **Fallback a texto:** Si falla audio, instrucciones disponibles  
-✅ **Recordatorio visible:** "El audio es opcional"  
-✅ **Mensajes de error:** Visibles y anunciados por lectores de pantalla  
+✅ **Nunca auto-play:** Usuario inicia voluntariamente
+✅ **Texto siempre visible:** Audio es complementario
+✅ **Controles de teclado:** Tab, Enter, Espacio
+✅ **ARIA completo:** Labels, live regions, busy states
+✅ **Estados claros:** Iconos + texto descriptivo
+✅ **Fallback a texto:** Si falla audio, instrucciones disponibles
+✅ **Recordatorio visible:** "El audio es opcional"
+✅ **Mensajes de error:** Visibles y anunciados por lectores de pantalla
 
 ---
 
@@ -316,5 +316,5 @@ Sprint 3A completado exitosamente. La integración de Amazon Polly está lista p
 
 ---
 
-*Documento generado al finalizar Sprint 3A*  
+*Documento generado al finalizar Sprint 3A*
 *Orli Dum - Hackathon AWS desde Cero*

@@ -2,10 +2,20 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
+import {
+  VolumeIcon,
+  LoadingIcon,
+  PauseIcon,
+  PlayIcon,
+  StopIcon,
+  RefreshIcon,
+  LightbulbIcon,
+  AlertIcon
+} from '@/components/icons';
 
 /**
  * InstructionAudio - Reproductor de audio accesible con Amazon Polly
- * 
+ *
  * Permite escuchar las instrucciones narradas con controles accesibles:
  * - Play/Pause/Stop
  * - Estados de carga y error
@@ -13,7 +23,7 @@ import { Button } from '@/components/ui/Button';
  * - Cache de audio ya generado en la sesión
  * - Navegación por teclado completa
  * - Anuncios para lectores de pantalla
- * 
+ *
  * IMPORTANTE:
  * - El audio NUNCA se reproduce automáticamente
  * - El texto siempre permanece visible
@@ -22,7 +32,6 @@ import { Button } from '@/components/ui/Button';
 
 interface InstructionAudioProps {
   instructionId: string;
-  textFallback: string;
   className?: string;
 }
 
@@ -30,13 +39,12 @@ type AudioState = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
 
 export function InstructionAudio({
   instructionId,
-  textFallback,
   className = '',
 }: InstructionAudioProps) {
   const [audioState, setAudioState] = useState<AudioState>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -84,8 +92,35 @@ export function InstructionAudio({
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'No se pudo generar el audio');
+        let errorData;
+        try {
+          errorData = await response.json();
+        } catch {
+          errorData = { error: 'Error desconocido del servidor' };
+        }
+
+        // Log detallado para debugging
+        console.error('[InstructionAudio] Server error:', {
+          status: response.status,
+          statusText: response.statusText,
+          error: errorData,
+        });
+
+        // Crear mensaje de error descriptivo
+        const errorMsg = errorData.message || errorData.error || 'No se pudo generar el audio';
+        const isCredentialsError =
+          errorMsg.includes('credentials') ||
+          errorMsg.includes('AWS') ||
+          errorMsg.includes('security token') ||
+          errorMsg.includes('invalid') ||
+          errorMsg.includes('expired');
+
+        // Usar mensaje simplificado para usuarios finales, técnico para desarrolladores
+        const userMessage = isCredentialsError
+          ? 'No se pudo cargar el audio en este momento. El audio no es necesario para continuar.'
+          : errorMsg;
+
+        throw new Error(userMessage);
       }
 
       const data = await response.json();
@@ -108,11 +143,11 @@ export function InstructionAudio({
       }
 
       console.error('[InstructionAudio] Fetch error:', error);
-      
+
       setAudioState('error');
       setErrorMessage(
-        error instanceof Error 
-          ? error.message 
+        error instanceof Error
+          ? error.message
           : 'No se pudo cargar el audio'
       );
     }
@@ -126,7 +161,7 @@ export function InstructionAudio({
 
     if (!audioRef.current) {
       audioRef.current = new Audio(audioUrl);
-      
+
       // Event listeners
       audioRef.current.addEventListener('play', () => {
         setAudioState('playing');
@@ -216,18 +251,19 @@ export function InstructionAudio({
     }
   };
 
-  const getMainButtonIcon = (): string => {
+  // Componente del ícono según el estado
+  const getMainButtonIcon = () => {
     switch (audioState) {
       case 'loading':
-        return '⏳';
+        return <LoadingIcon size={20} />;
       case 'playing':
-        return '⏸️';
+        return <PauseIcon size={20} />;
       case 'paused':
-        return '▶️';
+        return <PlayIcon size={20} />;
       case 'error':
-        return '⚠️';
+        return <AlertIcon size={20} />;
       default:
-        return '🔊';
+        return <VolumeIcon size={20} />;
     }
   };
 
@@ -245,10 +281,8 @@ export function InstructionAudio({
           aria-label={getMainButtonLabel()}
           aria-busy={audioState === 'loading'}
         >
-          <span aria-hidden="true" className="text-xl">
-            {getMainButtonIcon()}
-          </span>
-          <span>{getMainButtonLabel()}</span>
+          {getMainButtonIcon()}
+          <span className="pointer-events-none">{getMainButtonLabel()}</span>
         </Button>
 
         {/* Botón Stop (solo visible cuando está playing o paused) */}
@@ -260,8 +294,8 @@ export function InstructionAudio({
             aria-label="Detener audio"
             className="flex items-center justify-center gap-2"
           >
-            <span aria-hidden="true">⏹️</span>
-            <span>Detener</span>
+            <StopIcon size={20} />
+            <span className="pointer-events-none">Detener</span>
           </Button>
         )}
 
@@ -274,13 +308,14 @@ export function InstructionAudio({
             aria-label="Reintentar cargar audio"
             className="flex items-center justify-center gap-2"
           >
-            <span aria-hidden="true">🔄</span>
-            <span>Reintentar</span>
+            <RefreshIcon size={20} />
+            <span className="pointer-events-none">Reintentar</span>
           </Button>
         )}
       </div>
 
       {/* Mensaje de estado para lectores de pantalla */}
+      {/* Solo anuncia estados importantes (carga y error), no "reproduciendo" para evitar redundancia con audio de Polly */}
       <div
         role="status"
         aria-live="polite"
@@ -288,9 +323,7 @@ export function InstructionAudio({
         className="sr-only"
       >
         {audioState === 'loading' && 'Cargando audio, por favor espera.'}
-        {audioState === 'playing' && 'Reproduciendo audio.'}
-        {audioState === 'paused' && 'Audio pausado.'}
-        {audioState === 'error' && `Error: ${errorMessage}`}
+        {audioState === 'error' && `Error al cargar audio: ${errorMessage}`}
       </div>
 
       {/* Mensaje de error visible */}
@@ -299,17 +332,22 @@ export function InstructionAudio({
           role="alert"
           className="bg-red-50 border-2 border-red-300 rounded-lg p-3 text-sm text-red-800"
         >
-          <p className="font-medium">No se pudo cargar el audio</p>
+          <p className="font-medium flex items-center gap-2">
+            <AlertIcon size={16} />
+            No se pudo cargar el audio
+          </p>
           <p className="mt-1">{errorMessage}</p>
+
           <p className="mt-2 text-xs">
-            Puedes continuar leyendo las instrucciones escritas más abajo.
+            El audio es opcional. Puedes continuar leyendo las instrucciones en texto.
           </p>
         </div>
       )}
 
       {/* Recordatorio de texto fallback */}
-      <div className="text-xs text-[var(--color-purple-light)] italic">
-        💡 El audio es opcional. Todas las instrucciones están disponibles en texto.
+      <div className="text-xs text-[var(--color-purple-light)] italic flex items-center gap-2">
+        <LightbulbIcon size={16} />
+        El audio es opcional. Todas las instrucciones están disponibles en texto.
       </div>
     </div>
   );

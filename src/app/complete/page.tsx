@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card } from '@/components/ui/Card';
@@ -12,18 +13,20 @@ import { InstructionAudio } from '@/components/activity/InstructionAudio';
 
 /**
  * Complete Page - Pantalla de finalización
- * 
+ *
  * Muestra un mensaje de éxito y confirma que la actividad
  * fue completada sin enviar datos reales.
- * 
+ *
  * Sprint 3A: Incluye audio de felicitación con Polly
  */
 
 export default function CompletePage() {
+  const router = useRouter();
+
   return (
     <>
       <SkipLink />
-      
+
       <div className="min-h-screen flex flex-col">
         {/* Header */}
         <header className="py-5 px-4 md:px-8 border-b-2 border-[var(--color-purple)] bg-white">
@@ -35,7 +38,7 @@ export default function CompletePage() {
               >
                 <Image
                   src="/images/alpi.png"
-                  alt="Alpi, tu guía amigable que te acompaña paso a paso."
+                  alt=""
                   width={48}
                   height={48}
                   loading="eager"
@@ -55,10 +58,11 @@ export default function CompletePage() {
         <main
           id="main-content"
           className="flex-1 flex items-center justify-center px-4 py-12"
+          aria-label="Página de finalización"
         >
           <div className="max-w-2xl w-full">
             <Card className="text-center fade-in">
-              
+
 
               {/* Alpi celebrando */}
               <div className="mb-8">
@@ -90,8 +94,8 @@ export default function CompletePage() {
                 className="accent-border pl-4 mb-6"
               >
                 <p className="text-lg md:text-xl text-[var(--color-purple-light)] leading-relaxed">
-                  Has terminado la demostración de inscripción a un curso. 
-                  Recuerda que <strong className="text-[var(--color-purple)]">ningún dato fue enviado o registrado</strong>, 
+                  Has terminado la demostración de inscripción a un curso.
+                  Recuerda que <strong className="text-[var(--color-purple)]">ningún dato fue enviado o registrado</strong>,
                   esta fue una actividad de práctica.
                 </p>
               </div>
@@ -100,7 +104,6 @@ export default function CompletePage() {
               <div className="mb-8 max-w-xl mx-auto">
                 <InstructionAudio
                   instructionId="complete"
-                  textFallback="Felicidades, has completado el recorrido guiado. Recuerda que esta fue una demostración y ningún dato fue enviado o registrado. Puedes repetir este recorrido las veces que quieras para practicar."
                 />
               </div>
 
@@ -131,27 +134,27 @@ export default function CompletePage() {
 
               {/* Botones de acción */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center">
-                <Link href="/activity">
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    className="w-full sm:w-auto flex items-center gap-2"
-                  >
-                    <RefreshIcon size={20} />
-                    Practicar de nuevo
-                  </Button>
-                </Link>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="w-full sm:w-auto flex items-center gap-2 justify-center"
+                  onClick={() => router.push('/activity')}
+                  aria-label="Practicar el recorrido de nuevo"
+                >
+                  <RefreshIcon size={20} />
+                  Practicar de nuevo
+                </Button>
 
-                <Link href="/">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="w-full sm:w-auto flex items-center gap-2"
-                  >
-                    <HomeIcon size={20} />
-                    Volver al inicio
-                  </Button>
-                </Link>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto flex items-center gap-2 justify-center"
+                  onClick={() => router.push('/')}
+                  aria-label="Volver a la página de inicio"
+                >
+                  <HomeIcon size={20} />
+                  Volver al inicio
+                </Button>
               </div>
 
               {/* Mensaje de apoyo */}

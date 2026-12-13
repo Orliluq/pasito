@@ -7,8 +7,10 @@ Este documento explica cómo configurar Amazon Polly y las credenciales AWS para
 ### 1. Amazon Polly
 - **Propósito:** Text-to-Speech (TTS) para narrar instrucciones
 - **Voz:** Mia (español latinoamericano, voz neural)
-- **Región:** us-east-1 (configurable)
+- **Región:** us-west-2 (Oregon) - Soporta motor neural para Mia, evita restricciones SCP
 - **Formato de salida:** MP3
+
+> **Nota sobre disponibilidad regional:** No todas las regiones AWS soportan voces neurales. La voz Mia con motor neural está disponible en regiones seleccionadas como us-west-2, eu-west-1, y ap-southeast-1. us-east-1 puede estar bloqueada por políticas SCP organizacionales.
 
 ### 2. AWS Amplify Hosting
 - **Propósito:** Hosting de aplicación Next.js con SSR
@@ -44,10 +46,10 @@ Este proyecto utiliza el **AWS SDK Default Credential Provider Chain**, que busc
    ```bash
    # Windows (con Chocolatey)
    choco install awscli
-   
+
    # macOS (con Homebrew)
    brew install awscli
-   
+
    # Linux
    curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
    unzip awscliv2.zip
@@ -58,11 +60,11 @@ Este proyecto utiliza el **AWS SDK Default Credential Provider Chain**, que busc
    ```bash
    aws configure
    ```
-   
+
    Se te pedirá:
    - **AWS Access Key ID:** Tu access key (obtén desde IAM Console)
    - **AWS Secret Access Key:** Tu secret key
-   - **Default region name:** `us-east-1` (o tu región preferida)
+   - **Default region name:** `us-west-2` (Oregon - soporta voces neurales)
    - **Default output format:** `json`
 
 3. **Verificar configuración:**
@@ -84,7 +86,7 @@ Crear archivo `~/.aws/config`:
 
 ```ini
 [default]
-region = us-east-1
+region = us-west-2
 output = json
 ```
 
@@ -115,7 +117,7 @@ $env:AWS_PROFILE="pasito-dev"  # Windows PowerShell
    - Service: Amplify
 
 3. **Permisos:**
-   
+
    Crear una política inline con estos permisos:
 
    ```json
@@ -144,7 +146,7 @@ $env:AWS_PROFILE="pasito-dev"  # Windows PowerShell
    - Conectar repositorio Git (GitHub/GitLab/Bitbucket)
 
 2. **Build Settings:**
-   
+
    Amplify detecta automáticamente Next.js. Si necesitas personalizar:
 
    ```yaml
@@ -175,7 +177,7 @@ $env:AWS_PROFILE="pasito-dev"  # Windows PowerShell
    - En Amplify Console → App Settings → Environment Variables
    - Agregar solo si necesitas cambiar la región:
      ```
-     AWS_REGION=us-east-1
+     AWS_REGION=us-west-2
      ```
 
 5. **Deploy:**
@@ -197,6 +199,7 @@ $env:AWS_PROFILE="pasito-dev"  # Windows PowerShell
 2. **Probar Polly directamente:**
    ```bash
    aws polly synthesize-speech \
+     --region us-west-2 \
      --engine neural \
      --voice-id Mia \
      --language-code es-MX \
@@ -284,7 +287,7 @@ Si necesitas permitir CORS desde otro dominio:
 // src/app/api/speech/route.ts
 export async function POST(request: NextRequest) {
   // ... tu código existente ...
-  
+
   return NextResponse.json(data, {
     headers: {
       'Access-Control-Allow-Origin': '*',

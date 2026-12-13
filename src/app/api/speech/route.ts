@@ -1,25 +1,25 @@
 /**
  * API Route Handler - /api/speech
- * 
+ *
  * Endpoint POST para sintetizar texto a audio usando Amazon Polly.
- * 
+ *
  * SEGURIDAD:
  * - Solo acepta instructionId desde whitelist predefinida
  * - No acepta texto arbitrario del cliente
  * - Se ejecuta SOLO en el servidor
  * - Usa default credential provider chain de AWS SDK
  * - Nunca expone credenciales AWS al navegador
- * 
+ *
  * Request body:
  * {
  *   "instructionId": "welcome" | "requirements" | "form" | "review" | "complete"
  * }
- * 
+ *
  * Response (success):
  * {
  *   "audio": "data:audio/mpeg;base64,..." // Base64 data URL
  * }
- * 
+ *
  * Response (error):
  * {
  *   "error": "mensaje de error",
@@ -31,23 +31,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import { synthesizeSpeech } from '@/lib/polly';
 import { getInstructionById, isValidInstructionId } from '@/lib/instructions';
 
-// Configurar runtime explícitamente como Node.js
-export const runtime = 'nodejs';
-
-// Deshabilitar cache para esta ruta (audio puede cambiar)
-export const dynamic = 'force-dynamic';
-
 // Timeout de 10 segundos para generación de audio
 const REQUEST_TIMEOUT_MS = 10000;
 
 /**
  * POST /api/speech
- * 
+ *
  * Genera audio MP3 desde texto predefinido usando Amazon Polly
  */
 export async function POST(request: NextRequest) {
   const startTime = Date.now();
-  
+
   try {
     // 1. Validar Content-Type
     const contentType = request.headers.get('content-type');
@@ -81,7 +75,7 @@ export async function POST(request: NextRequest) {
 
     if (!isValidInstructionId(instructionId)) {
       return NextResponse.json(
-        { 
+        {
           error: 'Invalid instructionId',
           message: 'The provided instruction ID is not in the allowed list',
         },
@@ -91,7 +85,7 @@ export async function POST(request: NextRequest) {
 
     // 4. Obtener texto de la instrucción desde whitelist
     const instruction = getInstructionById(instructionId);
-    
+
     if (!instruction) {
       // Este caso no debería ocurrir si isValidInstructionId es correcto
       return NextResponse.json(
@@ -103,7 +97,7 @@ export async function POST(request: NextRequest) {
     // 5. Verificar timeout
     if (Date.now() - startTime > REQUEST_TIMEOUT_MS) {
       return NextResponse.json(
-        { 
+        {
           error: 'Request timeout',
           text: instruction.text, // Fallback a texto
         },
@@ -113,18 +107,37 @@ export async function POST(request: NextRequest) {
 
     // 6. Sintetizar audio con Polly
     let audioBuffer: Buffer;
-    
+
     try {
       audioBuffer = await synthesizeSpeech(instruction.text);
     } catch (error) {
       console.error('[API /speech] Polly synthesis failed:', error);
-      
+
+      // Determinar tipo de error de credenciales
+      const errorMessage = error instanceof Error ? error.message : '';
+
+      let userMessage = 'Audio synthesis failed. Text fallback provided.';
+
+      if (errorMessage.includes('credentials') ||
+          errorMessage.includes('Missing credentials') ||
+          errorMessage.includes('Could not load credentials')) {
+        userMessage = '⚠️ AWS credentials not configured. Run "aws configure" to set up credentials.';
+      } else if (errorMessage.includes('security token') ||
+                 errorMessage.includes('invalid') ||
+                 errorMessage.includes('UnrecognizedClientException')) {
+        userMessage = '⚠️ AWS credentials are invalid or expired. Run "aws configure" to update them.';
+      } else if (errorMessage.includes('AccessDenied') ||
+                 errorMessage.includes('not authorized')) {
+        userMessage = '⚠️ AWS credentials lack permission for Polly. Add "polly:SynthesizeSpeech" permission.';
+      }
+
       // Retornar texto como fallback si Polly falla
       return NextResponse.json(
-        { 
+        {
           error: 'Failed to generate audio',
           text: instruction.text,
-          message: 'Audio synthesis failed. Text fallback provided.',
+          message: userMessage,
+          details: errorMessage,
         },
         { status: 500 }
       );
@@ -137,7 +150,7 @@ export async function POST(request: NextRequest) {
     // 8. Verificar timeout nuevamente antes de responder
     if (Date.now() - startTime > REQUEST_TIMEOUT_MS) {
       return NextResponse.json(
-        { 
+        {
           error: 'Request timeout during encoding',
           text: instruction.text,
         },
@@ -147,14 +160,14 @@ export async function POST(request: NextRequest) {
 
     // 9. Responder con audio exitosamente
     return NextResponse.json(
-      { 
+      {
         audio: audioDataUrl,
         instructionId,
       },
-      { 
+      {
         status: 200,
         headers: {
-          'Cache-Control': 'private, max-age=3600', // Cache 1 hora
+          'Cache-Control': 'no-store, max-age=0', // No cachear en producción
         },
       }
     );
@@ -162,9 +175,9 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     // Error no manejado
     console.error('[API /speech] Unhandled error:', error);
-    
+
     return NextResponse.json(
-      { 
+      {
         error: 'Internal server error',
         message: 'An unexpected error occurred',
       },
@@ -178,11 +191,11 @@ export async function POST(request: NextRequest) {
  */
 export async function GET() {
   return NextResponse.json(
-    { 
+    {
       error: 'Method not allowed',
       message: 'This endpoint only accepts POST requests',
     },
-    { 
+    {
       status: 405,
       headers: {
         'Allow': 'POST',

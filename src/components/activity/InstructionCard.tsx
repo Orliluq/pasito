@@ -7,7 +7,7 @@ import { InstructionAudio } from './InstructionAudio';
  *
  * Muestra a Alpi con un mensaje de ánimo y las instrucciones
  * correspondientes al paso actual.
- * 
+ *
  * Sprint 3A: Integración de Amazon Polly para audio narrado
  */
 
@@ -30,14 +30,6 @@ export function InstructionCard({
   className = '',
   instructionId,
 }: InstructionCardProps) {
-  // Texto de fallback para audio (combinar título + descripción)
-  const getTextFallback = (): string => {
-    if (typeof description === 'string') {
-      return `${title}. ${description}`;
-    }
-    return title;
-  };
-
   return (
     <Card className={`space-y-6 ${className}`}>
 
@@ -78,7 +70,6 @@ export function InstructionCard({
         <div className="max-w-2xl mx-auto">
           <InstructionAudio
             instructionId={instructionId}
-            textFallback={getTextFallback()}
           />
         </div>
       )}

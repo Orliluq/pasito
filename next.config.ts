@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Forzar que @aws-sdk se trate como módulo externo del servidor
+  serverExternalPackages: ['@aws-sdk/client-polly'],
 };
 
 export default nextConfig;

@@ -1,10 +1,67 @@
-# Pasito 🦙
+
+<p align="center">
+  <img src="./public/images/icon.png" alt="Alpi, mascota de Pasito" width="180" />
+</p>
+
+<h1 align="center">Pasito</h1>
+
+<h3 align="center">Tecnología que acompaña, no que excluye.</h3>
+
+<p align="center">
+  Una experiencia digital accesible que transforma actividades complejas en pequeños pasos claros, visuales y fáciles de seguir.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16.5.1-black?logo=next.js" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Amazon_Polly-Neural-FF9900?logo=amazonaws&logoColor=white" alt="Amazon Polly Neural" />
+  <img src="https://img.shields.io/badge/AWS_SDK-JavaScript_v3-FF9900?logo=amazonaws&logoColor=white" alt="AWS SDK" />
+  <img src="https://img.shields.io/badge/Accessibility-First-40CFC3" alt="Accessibility First" />
+  <img src="https://img.shields.io/badge/Responsive-Design-7ED957" alt="Responsive Design" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Sprint_1-Complete-success" alt="Sprint 1" />
+  <img src="https://img.shields.io/badge/Sprint_2-Complete-success" alt="Sprint 2" />
+  <img src="https://img.shields.io/badge/Sprint_3A-Integrated-blue" alt="Sprint 3A" />
+  <img src="https://img.shields.io/badge/AWS_Amplify-Pending-lightgrey" alt="AWS Amplify pending" />
+</p>
+
+---
 
 **Aprende paso a paso, sin complicaciones**
+
+## 💜 ¿Qué es Pasito?
 
 Pasito es una aplicación web accesible diseñada para reducir barreras digitales mediante recorridos guiados paso a paso. Utiliza Amazon Polly para narrar instrucciones en español, priorizando accesibilidad (WCAG 2.1 AA) y simplicidad.
 
 Creado para el **Hackathon AWS desde Cero** de Código Facilito por **Orli Dum**.
+
+---
+
+## ✨ Funcionalidades
+
+- 🦙 **Alpi:** compañero visual que acompaña y orienta durante el recorrido.
+- 🧭 **Navegación guiada:** actividades organizadas en pasos sencillos.
+- 🔊 **Instrucciones por voz:** integración con Amazon Polly Neural.
+- 📖 **Contenido visual:** instrucciones escritas siempre disponibles.
+- 📝 **Formularios accesibles:** campos claros y validaciones.
+- ✅ **Revisión de información:** posibilidad de revisar antes de finalizar.
+- 📊 **Indicador de progreso:** orientación sobre el avance de la actividad.
+- ♿ **Accesibilidad:** navegación por teclado, etiquetas accesibles y controles comprensibles.
+- 📱 **Diseño responsive:** adaptación a diferentes tamaños de pantalla.
+
+
+## 🎯 Visión
+
+Queremos que más personas puedan utilizar la tecnología con confianza, autonomía y tranquilidad.
+
+Porque cada pequeño avance cuenta. Y cuando la tecnología acompaña, cada paso abre nuevas posibilidades.
 
 ---
 
@@ -62,7 +119,7 @@ Creado para el **Hackathon AWS desde Cero** de Código Facilito por **Orli Dum**
    ```bash
    aws configure
    ```
-   
+
    **Opción B: Variables de entorno (opcional)**
    ```bash
    cp .env.example .env.local
@@ -81,6 +138,16 @@ Creado para el **Hackathon AWS desde Cero** de Código Facilito por **Orli Dum**
    ```
    http://localhost:3000
    ```
+
+6. **Si ves error de audio:**
+
+   El error "⚠️ Configuración AWS requerida" significa que necesitas configurar credenciales AWS:
+
+   ```bash
+   aws configure
+   ```
+
+   Ver **[QUICK_START_AWS.md](./QUICK_START_AWS.md)** para solución paso a paso (5 minutos).
 
 ---
 
@@ -148,6 +215,20 @@ pasito/
 5. **Polly** genera audio MP3 con voz neural Mia (es-MX)
 6. **Servidor** convierte el audio a base64 y lo retorna al cliente
 7. **Cliente** reproduce el audio con controles accesibles
+
+```mermaid
+flowchart TD
+    A[Usuario] --> B[Pasito - Next.js]
+    B --> C[Interfaz accesible]
+    C --> D[Instrucciones visuales]
+    C --> E[InstructionAudio]
+    E --> F[API Route Handler]
+    F --> G[Whitelist de instrucciones]
+    G --> H[Amazon Polly Neural]
+    H --> I[Audio MP3]
+    I --> E
+    E --> A
+```
 
 ### Seguridad
 
@@ -308,8 +389,7 @@ Alpi es una alpaca amigable que acompaña a los usuarios durante todo el recorri
 
 Este proyecto fue creado para el Hackathon AWS desde Cero de Código Facilito.
 
-**Desarrollador:** Orli Dum  
-**Repositorio:** [GitHub](#)  
+**Desarrollador:** Orli Dum
 **Hackathon:** AWS desde Cero - Código Facilito
 
 ---
@@ -346,12 +426,18 @@ Este es un proyecto educativo para un hackathon. Si deseas sugerir mejoras:
 
 ## 📞 Contacto
 
-**Orli Dum**  
-Desarrollador del proyecto
+**Orli Dum**
+Desarrolladora del proyecto
 
-**Hashtags del Hackathon:**  
+**Hashtags del Hackathon:**
 `#AWSdesdeCero` `#CodigoFacilito` `#Hackathon`
 
 ---
 
-*Última actualización: Sprint 3A - Integración de Amazon Polly completada*
+<p align="center">
+  <em>Code with heart — Create with soul.</em>
+</p>
+
+<p align="center">
+  © 2026 Pasito · Hackathon AWS — Código Facilito
+</p>

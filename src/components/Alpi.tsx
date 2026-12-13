@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 /**
  * Alpi - El compañero alpaca de Pasito
- * 
+ *
  * No es solo una mascota decorativa. Alpi aparece en momentos importantes:
  * - Al comenzar el recorrido
  * - Cuando alguien completa un paso
@@ -19,14 +19,14 @@ interface AlpiProps {
   className?: string;
 }
 
-export function Alpi({ 
-  size = 'md', 
+export function Alpi({
+  size = 'md',
   mood = 'happy',
   animate = true,
   message,
-  className = '' 
+  className = ''
 }: AlpiProps) {
-  
+
   // Size mappings (para el contenedor y la imagen)
   const sizeClasses = {
     sm: 'w-16 h-16',
@@ -55,24 +55,28 @@ export function Alpi({
   return (
     <div className={`flex flex-col items-center gap-4 ${className}`}>
       {/* Alpi */}
-      <div 
+      <div
         className={`
-          ${sizeClasses[size]} 
+          ${sizeClasses[size]}
           ${moodGradients[mood]}
           ${animationClass}
-          rounded-full 
-          flex items-center justify-center 
+          rounded-full
+          flex items-center justify-center
           shadow-md
           border-4 border-white
           overflow-hidden
           p-2
         `}
         role="img"
-        aria-label={`Alpi, tu compañero alpaca, está ${mood === 'happy' ? 'feliz' : mood === 'excited' ? 'emocionado' : mood === 'curious' ? 'curioso' : 'orgulloso'}`}
+        aria-label={
+          message
+            ? `Alpi, tu compañero alpaca, está ${mood === 'happy' ? 'feliz' : mood === 'excited' ? 'emocionado' : mood === 'curious' ? 'curioso' : 'orgulloso'} y te dice: ${message}`
+            : `Alpi, tu compañero alpaca, está ${mood === 'happy' ? 'feliz' : mood === 'excited' ? 'emocionado' : mood === 'curious' ? 'curioso' : 'orgulloso'}`
+        }
       >
         <Image
           src="/images/icon.png"
-          alt="Alpi, tu guía amigable durante esta actividad."
+          alt=""
           width={imageSizes[size]}
           height={imageSizes[size]}
           className="w-full h-full object-contain"
@@ -82,35 +86,34 @@ export function Alpi({
 
       {/* Optional message bubble - Editorial style with yellow accent */}
       {message && (
-        <div 
+        <div
           className="
-            bg-white 
-            rounded-2xl 
+            bg-white
+            rounded-2xl
             shadow-lg
-            px-5 py-3 
+            px-5 py-3
             max-w-xs
             relative
             border-2 border-[var(--color-yellow)]
           "
-          role="status"
-          aria-live="polite"
+          aria-hidden="true"
         >
           {/* Speech bubble pointer */}
-          <div 
+          <div
             className="
-              absolute 
-              -top-2 
-              left-1/2 
-              transform 
+              absolute
+              -top-2
+              left-1/2
+              transform
               -translate-x-1/2
-              w-0 h-0 
+              w-0 h-0
               border-l-8 border-l-transparent
               border-r-8 border-r-transparent
               border-b-8 border-b-white
             "
             aria-hidden="true"
           />
-          
+
           <p className="text-base md:text-lg text-[var(--color-purple)] font-medium text-center leading-relaxed m-0">
             {message}
           </p>
