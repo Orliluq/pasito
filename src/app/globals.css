@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* Pasito Design Tokens — Editorial Identity by Orli Dum */
+:root {
+  /* Modern editorial color palette - Expressive, vibrant, memorable */
+  --color-purple: #340458;
+  --color-purple-light: #5A0A85;
+  --color-purple-dark: #1F0335;
+  --color-turquoise: #14CBC8;
+  --color-turquoise-dark: #10A8A6;
+  --color-turquoise-light: #3FD9D6;
+  --color-yellow: #FFD737;
+  --color-yellow-dark: #E5C22F;
+  --color-yellow-light: #FFE273;
+  --color-lavender: #F4F0FA;
+  --color-lavender-dark: #E6DEFF;
+  --color-white: #FFFFFF;
+  --color-gray-light: #F8F7FB;
+
+  /* Semantic tokens - Editorial structure */
+  --color-background: var(--color-lavender);
+  --color-surface: var(--color-white);
+  --color-text: var(--color-purple);
+  --color-text-secondary: var(--color-purple-light);
+  --color-primary: var(--color-turquoise);
+  --color-primary-hover: var(--color-turquoise-dark);
+  --color-accent: var(--color-yellow);
+  --color-accent-hover: var(--color-yellow-dark);
+  --color-highlight: var(--color-yellow);
+
+  /* Accessibility - Focus ring */
+  --color-focus: var(--color-turquoise);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+}
+
+@theme inline {
+  /* Extend Tailwind with Pasito editorial colors */
+  --color-purple: #340458;
+  --color-purple-light: #5A0A85;
+  --color-purple-dark: #1F0335;
+  --color-turquoise: #14CBC8;
+  --color-turquoise-dark: #10A8A6;
+  --color-turquoise-light: #3FD9D6;
+  --color-yellow: #FFD737;
+  --color-yellow-dark: #E5C22F;
+  --color-yellow-light: #FFE273;
+  --color-lavender: #F4F0FA;
+  --color-lavender-dark: #E6DEFF;
+  --color-white: #FFFFFF;
+
+  /* Font family */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing for large touch targets */
+  --spacing-touch: 44px;
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Accessible focus styles */
+*:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: 4px;
+}
+
+/* Remove default button styles and ensure consistency */
+button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Ensure good contrast for links */
+a {
+  color: var(--color-primary);
+  text-decoration: var(--color-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+a:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: 2px;
+}
+
+/* Skip link - visible on focus - Editorial purple */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-purple);
+  color: var(--color-white);
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: 700;
+  z-index: 100;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth transitions for interactive elements */
+@media (prefers-reduced-motion: no-preference) {
+
+  button,
+  a,
+  .card {
+    transition: all 200ms ease-in-out;
+  }
+
+  /* Gentle float animation for Alpi */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .alpi-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Fade in animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 400ms ease-out;
+  }
+
+  /* Slide in animation for steps */
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .slide-in {
+    animation: slideIn 350ms ease-out;
+  }
+}
+
+/* Gradient backgrounds - Editorial vibrancy */
+.gradient-turquoise {
+  background: linear-gradient(135deg, var(--color-turquoise) 0%, var(--color-turquoise-light) 100%);
+}
+
+.gradient-yellow {
+  background: linear-gradient(135deg, var(--color-yellow) 0%, var(--color-yellow-light) 100%);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-purple-light) 100%);
+}
+
+/* Editorial accent patterns */
+.accent-border {
+  border-left: 4px solid var(--color-turquoise);
+}
+
+.highlight-text {
+  background: linear-gradient(180deg, transparent 60%, var(--color-yellow-light) 60%);
+  display: inline;
+}
+
+/* Screen reader only - Accesibilidad */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

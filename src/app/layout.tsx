@@ -1,0 +1,49 @@
+
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Pasito - Aprende paso a paso",
+  description:
+    "Instrucciones digitales simples y accesibles, diseñadas para todos. Recorridos guiados paso a paso con audio y texto claro.",
+  keywords: [
+    "accesibilidad",
+    "tutorial",
+    "guía paso a paso",
+    "instrucciones",
+    "aprendizaje",
+  ],
+  authors: [{ name: "Pasito Team" }],
+  robots: "index, follow",
+  openGraph: {
+    title: "Pasito - Aprende paso a paso",
+    description: "Instrucciones digitales simples y accesibles para todos",
+    type: "website",
+    locale: "es_MX",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es" className={`${inter.className} h-full`}>
+      <body className="min-h-full flex flex-col antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
