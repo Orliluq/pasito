@@ -33,7 +33,7 @@ export class ContactConfigurationError extends Error {
 
 export function getSesConfiguration() {
   const region = sanitizeSingleLine(
-    process.env.AWS_REGION || process.env.POLLY_REGION || 'us-west-2',
+    process.env.AWS_REGION || process.env.POLLY_REGION || 'us-east-2',
     40
   );
   const fromEmail = sanitizeSingleLine(process.env.CONTACT_FROM_EMAIL, 254);

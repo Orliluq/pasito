@@ -50,12 +50,12 @@ const PARTNERS: PartnerItem[] = [
   {
     name: 'Amazon Polly',
     classification: 'Tecnología de voz utilizada · Servicio de AWS',
-    description: 'Síntesis de voz neural en español (Mia, es-MX) para narrar instrucciones opcionales.',
+    description: 'Síntesis de voz standard en español (Mia, es-MX) para narrar instrucciones opcionales.',
     href: 'https://aws.amazon.com/es/pm/polly/',
     badgeStyle:
       'bg-[var(--color-gray-light)] text-[var(--color-blue)] border border-[var(--color-lavender-dark)]',
     wordmarkAccent: 'border-t-4 border-t-[var(--color-blue)]',
-    logoTagline: 'Texto a voz neural · AWS',
+    logoTagline: 'Texto a voz standard · AWS',
     icon: '/images/icons/polly.png',
   },
   {

@@ -26,11 +26,11 @@ async function testPolly() {
   
   try {
     const pollyClient = new PollyClient({
-      region: process.env.POLLY_REGION || 'us-west-2',
+      region: process.env.POLLY_REGION || 'us-east-2',
     });
 
     const command = new SynthesizeSpeechCommand({
-      Engine: 'neural',
+      Engine: 'standard',
       VoiceId: 'Mia',
       LanguageCode: 'es-MX',
       OutputFormat: 'mp3',
@@ -43,7 +43,7 @@ async function testPolly() {
     if (response.AudioStream) {
       console.log(`${colors.green}✓ Polly funciona correctamente${colors.reset}`);
       console.log(`  Voice: Mia (es-MX)`);
-      console.log(`  Engine: neural`);
+      console.log(`  Engine: standard`);
       console.log(`  Audio stream received: YES`);
       return true;
     } else {
@@ -72,7 +72,7 @@ async function testSES() {
   
   try {
     const sesClient = new SESClient({
-      region: process.env.SES_REGION || 'us-west-2',
+      region: process.env.SES_REGION || 'us-east-2',
     });
 
     // Solo verificar que podemos conectar (no enviar email de prueba)
@@ -109,7 +109,7 @@ async function testCredentials() {
   
   try {
     const stsClient = new STSClient({
-      region: process.env.AWS_REGION || 'us-west-2',
+      region: process.env.AWS_REGION || 'us-east-2',
     });
 
     const command = new GetCallerIdentityCommand({});

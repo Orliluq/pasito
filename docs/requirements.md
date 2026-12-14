@@ -109,7 +109,7 @@
 - No agregar `AWS_ACCESS_KEY_ID` ni `AWS_SECRET_ACCESS_KEY` a `.env.local`
 
 **Parámetros Polly:**
-- `Engine`: `neural` (mejor calidad)
+- `Engine`: `standard` (mejor calidad)
 - `VoiceId`: `Mia` (español latinoamericano, femenino)
 - `OutputFormat`: `mp3`
 - `TextType`: `text` o `ssml` (según necesidad)

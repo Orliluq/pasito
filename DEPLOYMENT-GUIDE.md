@@ -80,9 +80,9 @@ frontend:
 En "Advanced settings" → "Environment variables", agrega:
 
 ```
-AWS_REGION = us-west-2
-POLLY_REGION = us-west-2
-SES_REGION = us-west-2
+AWS_REGION = us-east-2
+POLLY_REGION = us-east-2
+SES_REGION = us-east-2
 SES_FROM_EMAIL = noreply@tudominio.com
 SES_TO_EMAIL = contacto@tudominio.com
 SES_FROM_NAME = Pasito
@@ -147,9 +147,9 @@ En "Environment Variables", agrega:
 ```
 AWS_ACCESS_KEY_ID = AKIAXXXXXXXXXXXXXXXX
 AWS_SECRET_ACCESS_KEY = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-AWS_REGION = us-west-2
-POLLY_REGION = us-west-2
-SES_REGION = us-west-2
+AWS_REGION = us-east-2
+POLLY_REGION = us-east-2
+SES_REGION = us-east-2
 SES_FROM_EMAIL = noreply@tudominio.com
 SES_TO_EMAIL = contacto@tudominio.com
 SES_FROM_NAME = Pasito
@@ -196,9 +196,9 @@ Site settings → Environment variables:
 ```
 AWS_ACCESS_KEY_ID = AKIAXXXXXXXXXXXXXXXX
 AWS_SECRET_ACCESS_KEY = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-AWS_REGION = us-west-2
-POLLY_REGION = us-west-2
-SES_REGION = us-west-2
+AWS_REGION = us-east-2
+POLLY_REGION = us-east-2
+SES_REGION = us-east-2
 SES_FROM_EMAIL = noreply@tudominio.com
 SES_TO_EMAIL = contacto@tudominio.com
 SES_FROM_NAME = Pasito

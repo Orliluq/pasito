@@ -54,7 +54,7 @@ Democratizar el acceso a la tecnología eliminando barreras de edad, habilidad y
 - Progreso guardado en la sesión
 
 ### 🔊 Audio Opcional
-- Narración con Amazon Polly (voz neural Mia, español MX)
+- Narración con Amazon Polly (voz standard Mia, español MX)
 - Controles accesibles (play/pause/stop)
 - Nunca se reproduce automáticamente
 - Fallback a texto si falla
@@ -114,7 +114,7 @@ Democratizar el acceso a la tecnología eliminando barreras de edad, habilidad y
 
 ### Backend / API
 - **Next.js Route Handlers** - API endpoints
-- **Amazon Polly** - Text-to-speech (voz neural)
+- **Amazon Polly** - Text-to-speech (voz standard)
 - **Amazon SES** - Email sending
 
 ### Infrastructure
@@ -159,12 +159,12 @@ Crear archivo `.env.local`:
 
 ```bash
 # AWS Configuration
-AWS_REGION=us-west-2
-POLLY_REGION=us-west-2
+AWS_REGION=us-east-2
+POLLY_REGION=us-east-2
 AWS_PROFILE=pasito-dev
 
 # SES Configuration
-SES_REGION=us-west-2
+SES_REGION=us-east-2
 SES_FROM_EMAIL=noreply@pasito.com
 SES_TO_EMAIL=contacto@pasito.com
 SES_FROM_NAME=Pasito
@@ -197,12 +197,12 @@ Abrir [http://localhost:3000](http://localhost:3000)
 
 | Variable | Descripción | Requerido | Default |
 |----------|-------------|-----------|---------|
-| `AWS_REGION` | Región de AWS | Sí | `us-west-2` |
-| `POLLY_REGION` | Región para Polly | Sí | `us-west-2` |
+| `AWS_REGION` | Región de AWS | Sí | `us-east-2` |
+| `POLLY_REGION` | Región para Polly | Sí | `us-east-2` |
 | `AWS_PROFILE` | Perfil de AWS CLI | No | `default` |
 | `AWS_ACCESS_KEY_ID` | Access key (producción) | Sí* | - |
 | `AWS_SECRET_ACCESS_KEY` | Secret key (producción) | Sí* | - |
-| `SES_REGION` | Región para SES | Sí | `us-west-2` |
+| `SES_REGION` | Región para SES | Sí | `us-east-2` |
 | `SES_FROM_EMAIL` | Email remitente | Sí | - |
 | `SES_TO_EMAIL` | Email destinatario | Sí | - |
 | `SES_FROM_NAME` | Nombre remitente | No | `Pasito` |
@@ -436,7 +436,7 @@ Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
 - **Código Facilito** - Hackathon AWS desde Cero
 - **ROXS.dev** - Comunidad tecnológica
 - **Kiro** - AI-powered development tool
-- **Amazon Polly** - Síntesis de voz neural
+- **Amazon Polly** - Síntesis de voz standard
 - **AWS Amplify** - Hosting y deployment
 
 ---

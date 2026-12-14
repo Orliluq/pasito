@@ -6,17 +6,17 @@ Este documento explica cómo configurar Amazon Polly y las credenciales AWS para
 
 ### 1. Amazon Polly
 - **Propósito:** Text-to-Speech (TTS) para narrar instrucciones
-- **Voz:** Mia (español latinoamericano, voz neural)
-- **Región:** us-west-2 (Oregon) - Soporta motor neural para Mia, evita restricciones SCP
+- **Voz:** Mia (español latinoamericano, voz standard)
+- **Región:** us-east-2 (Oregon) - Soporta motor standard para Mia, evita restricciones SCP
 - **Formato de salida:** MP3
 
-> **Nota sobre disponibilidad regional:** No todas las regiones AWS soportan voces neurales. La voz Mia con motor neural está disponible en regiones seleccionadas como us-west-2, eu-west-1, y ap-southeast-1. us-east-1 puede estar bloqueada por políticas SCP organizacionales.
+> **Nota sobre disponibilidad regional:** No todas las regiones AWS soportan voces standardes. La voz Mia con motor standard está disponible en regiones seleccionadas como us-east-2, eu-west-1, y ap-southeast-1. us-east-1 puede estar bloqueada por políticas SCP organizacionales.
 
 ### 2. Amazon SES (Simple Email Service)
 - **Propósito:** Envío real de mensajes desde el formulario de `/contacto` (`/api/contact`)
 - **SDK:** `@aws-sdk/client-ses` (usando la cadena de credenciales por defecto)
 - **Variables de entorno requeridas en servidor:**
-  - `AWS_REGION`: Región de AWS donde está configurado SES (ej. `us-west-2`)
+  - `AWS_REGION`: Región de AWS donde está configurado SES (ej. `us-east-2`)
   - `CONTACT_FROM_EMAIL`: Dirección remitente verificada en Amazon SES
   - `CONTACT_TO_EMAIL`: Dirección de destino que recibirá los mensajes
 - **Condiciones importantes de Amazon SES:**
@@ -76,7 +76,7 @@ Este proyecto utiliza el **AWS SDK Default Credential Provider Chain**, que busc
    Se te pedirá:
    - **AWS Access Key ID:** Tu access key (obtén desde IAM Console)
    - **AWS Secret Access Key:** Tu secret key
-   - **Default region name:** `us-west-2` (Oregon - soporta voces neurales)
+   - **Default region name:** `us-east-2` (Oregon - soporta voces standardes)
    - **Default output format:** `json`
 
 3. **Verificar configuración:**
@@ -98,7 +98,7 @@ Crear archivo `~/.aws/config`:
 
 ```ini
 [default]
-region = us-west-2
+region = us-east-2
 output = json
 ```
 
@@ -192,7 +192,7 @@ $env:AWS_PROFILE="pasito-dev"  # Windows PowerShell
    - En Amplify Console → App Settings → Environment Variables
    - Agregar las variables necesarias según los servicios que utilices:
      ```
-     AWS_REGION=us-west-2
+     AWS_REGION=us-east-2
      CONTACT_FROM_EMAIL=no-reply@tu-dominio-verificado.com
      CONTACT_TO_EMAIL=soporte@tu-dominio-verificado.com
      ```
@@ -216,8 +216,8 @@ $env:AWS_PROFILE="pasito-dev"  # Windows PowerShell
 2. **Probar Polly directamente:**
    ```bash
    aws polly synthesize-speech \
-     --region us-west-2 \
-     --engine neural \
+     --region us-east-2 \
+     --engine standard \
      --voice-id Mia \
      --language-code es-MX \
      --output-format mp3 \
@@ -332,7 +332,7 @@ export async function POST(request: NextRequest) {
 ### Amazon Polly
 
 **Pricing (us-east-1):**
-- Neural voices: $16.00 por millón de caracteres
+- standard voices: $16.00 por millón de caracteres
 - Standard voices: $4.00 por millón de caracteres
 
 **Estimación para Pasito:**
@@ -344,7 +344,7 @@ Si cada usuario escucha las 5 instrucciones una vez:
 - 10,000 usuarios = 30M caracteres = **$0.48 USD**
 
 **Free Tier (12 meses):**
-- 5 millones de caracteres/mes con voces neurales
+- 5 millones de caracteres/mes con voces standardes
 - 1 millón de caracteres/mes con voces estándar
 
 ### AWS Amplify Hosting

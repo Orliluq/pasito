@@ -53,7 +53,7 @@ Pasito es una aplicación web progresiva que guía a usuarios paso a paso en act
 │  ┌────────────────────────────────────────────────────────┐ │
 │  │  Amazon Polly                                          │ │
 │  │  - SynthesizeSpeech API                                │ │
-│  │  - Engine: neural                                      │ │
+│  │  - Engine: standard                                      │ │
 │  │  - Voice: Mia (es-MX)                                  │ │
 │  │  - Format: MP3                                         │ │
 │  └────────────────────────────────────────────────────────┘ │
@@ -265,7 +265,7 @@ pasito/
 3. Invocar Polly con AWS SDK v3:
    ```typescript
    const command = new SynthesizeSpeechCommand({
-     Engine: 'neural',
+     Engine: 'standard',
      VoiceId: 'Mia',
      OutputFormat: 'mp3',
      Text: instructionText,
@@ -510,7 +510,7 @@ const pollyClient = new PollyClient({
 
 export async function synthesizeSpeech(text: string): Promise<Buffer> {
   const command = new SynthesizeSpeechCommand({
-    Engine: 'neural',
+    Engine: 'standard',
     VoiceId: 'Mia',
     OutputFormat: 'mp3',
     Text: text,

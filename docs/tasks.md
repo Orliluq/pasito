@@ -242,7 +242,7 @@ npm install @aws-sdk/client-polly
   - Solo configurar región desde `process.env.AWS_REGION` (opcional)
 - [x] Función `synthesizeSpeech(text: string): Promise<Buffer>`
   - Parámetros:
-    - `Engine: 'neural'`
+    - `Engine: 'standard'`
     - `VoiceId: 'Mia'`
     - `LanguageCode: 'es-MX'`
     - `OutputFormat: 'mp3'`

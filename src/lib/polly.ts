@@ -23,7 +23,7 @@ import {
 export const POLLY_CONFIG = {
   voiceId: 'Mia',           // Voz femenina en español latinoamericano
   languageCode: 'es-MX',    // Español de México
-  engine: 'neural',         // Motor neural (mejor calidad)
+  engine: 'standard',       // Motor standard
   outputFormat: 'mp3',      // Formato de salida
   textType: 'text',         // Tipo de entrada (text o ssml)
 } as const;
@@ -39,7 +39,7 @@ export const POLLY_CONFIG = {
  * 5. Web identity token (OIDC)
  */
 const pollyClient = new PollyClient({
-  region: process.env.POLLY_REGION || 'us-west-2',
+  region: process.env.POLLY_REGION || 'us-east-2',
   // AWS_PROFILE se respeta automáticamente por el SDK
   // NO configurar credentials aquí - usar default provider chain
 });
