@@ -39,7 +39,7 @@ export const POLLY_CONFIG = {
  * 5. Web identity token (OIDC)
  */
 const pollyClient = new PollyClient({
-  region: process.env.AWS_REGION || 'us-west-2',
+  region: process.env.POLLY_REGION || 'us-west-2',
   // AWS_PROFILE se respeta automáticamente por el SDK
   // NO configurar credentials aquí - usar default provider chain
 });

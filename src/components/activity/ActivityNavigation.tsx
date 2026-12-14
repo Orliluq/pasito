@@ -27,21 +27,21 @@ export function ActivityNavigation({
   isLastStep = false,
 }: ActivityNavigationProps) {
   return (
-    <div className="flex flex-col-reverse sm:flex-row gap-4 justify-between items-stretch sm:items-center pt-6 border-t-2 border-[var(--color-lavender-dark)]">
+    <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 justify-between items-stretch sm:items-center pt-5 mt-5 border-t-2 border-[var(--color-lavender-dark)]">
       {/* Botón Anterior */}
       {showPrevious && onPrevious ? (
         <Button
           variant="outline"
           size="lg"
           onClick={onPrevious}
-          className="sm:w-auto flex items-center gap-2"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 text-lg sm:text-xl min-h-[52px] sm:min-h-[60px]"
           aria-label="Volver al paso anterior"
         >
           <ArrowIcon direction="left" size={20} />
           {previousLabel}
         </Button>
       ) : (
-        <div /> // Spacer para mantener el botón siguiente a la derecha
+        <div className="hidden sm:block" /> // Spacer para mantener el botón siguiente a la derecha
       )}
 
       {/* Botón Siguiente/Finalizar */}
@@ -50,7 +50,7 @@ export function ActivityNavigation({
         size="lg"
         onClick={onNext}
         disabled={!canProceed}
-        className="sm:w-auto flex items-center gap-2"
+        className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 sm:px-8 text-lg sm:text-xl min-h-[52px] sm:min-h-[60px]"
         aria-label={isLastStep ? 'Finalizar recorrido' : 'Continuar al siguiente paso'}
       >
         {nextLabel}
