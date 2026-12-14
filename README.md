@@ -49,8 +49,11 @@ Pasito cuenta con un **motor genérico de guías basado en configuración** (`sr
 
 ### 🧩 Experiencia de Usuario y Diseño
 
-- 🦙 **Alpi, tu compañera guía:** acompaña en la bienvenida, en cada paso del recorrido, en la finalización y en la página 404 con mensajes claros y cercanos.
-- 📐 **Layout horizontal responsive:** tarjetas de bienvenida, pasos de guía (`InstructionCard`), finalización (`/complete`), modal de éxito y página 404 optimizadas en **dos columnas en tablet/escritorio (`md:+`)** y **apilado vertical en móviles**.
+- 🦙 **Alpi, tu compañera guía:** acompaña en la landing principal, en cada paso del recorrido, en la finalización, en contacto y en la página 404 con mensajes claros y cercanos.
+- 🏡 **Landing page inclusiva y modular (`/`):** presenta qué es Pasito, a quién acompaña, qué actividades prácticas ofrece, cómo funciona, sus características de accesibilidad, el slider «Aliados y tecnología detrás de Pasito» y el mensaje emocional de Alpi.
+- 📐 **Layout horizontal responsive:** tarjetas de pasos (`InstructionCard`), finalización (`/complete`), contacto (`/contacto`), modal de éxito y página 404 optimizadas en **dos columnas en tablet/escritorio (`md:+`)** y **apilado vertical en móviles**.
+- 🤝 **Slider de aliados y tecnología:** carrusel accesible con navegación por teclado (`Tab`, flechas izquierda/derecha), botones `Anterior`/`Siguiente`, respeto por `prefers-reduced-motion` y enlaces externos seguros.
+- ✉️ **Página de contacto funcional (`/contacto` + `/api/contact`):** formulario accesible con validación en cliente y servidor, protección anti-spam (honeypot y límite de tamaño) y envío real mediante **Amazon SES**.
 - 🃏 **Catálogo de guías (`/guides`):** grilla de tarjetas (`GuideCard`) con tiempo estimado, cantidad de pasos, categoría e ilustración.
 - 🔊 **Audio narrado opcional:** integración segura con Amazon Polly (`Mia`, `neural`, `es-MX`) con estados de carga, pausa, detención, reintento y fallback completo a texto.
 - 📝 **Formularios y revisión dinámicos:** validación accesible en tiempo real (`DynamicForm`) y resumen editable antes de confirmar (`DynamicReview`).
@@ -69,9 +72,10 @@ Pasito cuenta con un **motor genérico de guías basado en configuración** (`sr
 - **Estilos:** Tailwind CSS `4` (`@tailwindcss/turbopack`) con tokens CSS en `src/app/globals.css`
 
 ### Backend & AWS
-- **API Route:** `POST /api/speech` (`src/app/api/speech/route.ts`)
+- **API Routes:** `POST /api/speech` (`src/app/api/speech/route.ts`) y `POST /api/contact` (`src/app/api/contact/route.ts`)
 - **Text-to-Speech:** Amazon Polly Neural (`@aws-sdk/client-polly`)
-- **Seguridad:** whitelist estricta de IDs de instrucción en `src/lib/instructions.ts` (el cliente nunca envía texto arbitrario) y cadena de credenciales por defecto de AWS SDK (`POLLY_REGION`, por defecto `us-west-2`).
+- **Correo transaccional:** Amazon SES (`@aws-sdk/client-ses`)
+- **Seguridad:** whitelist estricta de IDs de instrucción en `src/lib/instructions.ts`, sanitización/validación en servidor y honeypot en `/api/contact`, y cadena de credenciales por defecto de AWS SDK (`AWS_REGION`, por defecto `us-west-2`).
 
 ---
 
@@ -94,16 +98,21 @@ Pasito cuenta con un **motor genérico de guías basado en configuración** (`sr
    npm install
    ```
 
-3. **Configurar credenciales AWS (opcional para audio):**
+3. **Configurar credenciales y variables AWS (opcional para audio y necesario para correo real en `/contacto`):**
    ```bash
    aws configure
    ```
-   Si deseas ajustar la región de Polly en local:
+   Copia la plantilla si necesitas configurar variables locales:
    ```bash
    cp .env.example .env.local
-   # POLLY_REGION=us-west-2
    ```
-   > ⚠️ **Importante:** No agregues `AWS_ACCESS_KEY_ID` ni `AWS_SECRET_ACCESS_KEY` al repositorio. El proyecto usa la cadena de credenciales por defecto del AWS SDK. Si no hay credenciales configuradas, toda la app sigue funcionando con las instrucciones en texto.
+   Variables para `/api/contact` con Amazon SES (ver detalles y modo sandbox en [AWS_CONFIGURATION.md](./docs/AWS_CONFIGURATION.md)):
+   ```env
+   AWS_REGION=us-west-2
+   CONTACT_FROM_EMAIL=no-reply@tu-dominio-verificado.com
+   CONTACT_TO_EMAIL=soporte@tu-dominio-verificado.com
+   ```
+   > ⚠️ **Importante:** No agregues `AWS_ACCESS_KEY_ID` ni `AWS_SECRET_ACCESS_KEY` al repositorio. El proyecto usa la cadena de credenciales por defecto del AWS SDK. Si no hay credenciales o variables SES configuradas, las guías y textos siguen funcionando normalmente y `/api/contact` informará honestamente que el servicio de correo no está disponible.
 
 4. **Ejecutar en desarrollo:**
    ```bash
@@ -125,12 +134,14 @@ Pasito cuenta con un **motor genérico de guías basado en configuración** (`sr
 
 | Ruta | Descripción |
 | :--- | :--- |
-| `/` | Página de bienvenida horizontal responsive con Alpi, audio de bienvenida y accesos principales |
+| `/` | Landing page inclusiva con Hero, secciones informativas, slider de aliados y tecnología, mensaje de Alpi y CTA |
 | `/guides` | Catálogo de todas las guías disponibles |
 | `/guide/[guideId]` | Renderiza dinámicamente cualquier guía registrada (redirige a 404 si no existe) |
 | `/activity` | Recorrido guiado principal (`course-registration`) usando `GuideEngine` |
 | `/complete` | Pantalla de finalización con resumen de aprendizajes y audio |
+| `/contacto` | Página de contacto accesible con validación y envío real vía Amazon SES |
 | `/api/speech` | Endpoint `POST` que sintetiza audio MP3 en base64 a partir de un `instructionId` válido |
+| `/api/contact` | Endpoint `POST` que valida, sanitiza y envía correos desde `/contacto` con Amazon SES |
 | `/*` (404) | Página `not-found.tsx` amigable para rutas o guías inválidas |
 
 ---
@@ -226,6 +237,11 @@ pasito/
 │   └── images/
 │       ├── alpi.png                        # Ilustración principal de Alpi
 │       ├── icon.png                        # Ícono/avatar de Alpi
+│       ├── home/                           # Ilustraciones 3D de la Home
+│       │   ├── img-1.jpeg
+│       │   ├── img-2.jpeg
+│       │   ├── img-3.jpeg
+│       │   └── img-4.jpeg
 │       └── guides/                         # Ilustraciones para tarjetas de guías
 │           ├── cita.png
 │           ├── documentos.png
@@ -233,30 +249,37 @@ pasito/
 ├── src/
 │   ├── app/
 │   │   ├── activity/page.tsx               # Recorrido guiado (usa GuideEngine)
-│   │   ├── api/speech/route.ts             # API Route para Amazon Polly
+│   │   ├── api/
+│   │   │   ├── contact/route.ts            # API Route para Amazon SES (/contacto)
+│   │   │   └── speech/route.ts             # API Route para Amazon Polly
 │   │   ├── complete/page.tsx               # Pantalla de finalización
+│   │   ├── contacto/page.tsx               # Página de contacto accesible
 │   │   ├── guide/[guideId]/page.tsx        # Página dinámica de guías (+ notFound)
 │   │   ├── guides/page.tsx                 # Catálogo de guías
 │   │   ├── globals.css                     # Tokens de color, tipografía y utilidades
 │   │   ├── layout.tsx                      # Layout raíz e Inter font
 │   │   ├── not-found.tsx                   # Página 404 personalizada
-│   │   └── page.tsx                        # Página de bienvenida
+│   │   └── page.tsx                        # Landing page principal (/)
 │   ├── components/
 │   │   ├── activity/                       # Tarjeta de paso, audio, progreso y navegación
 │   │   │   ├── ActivityNavigation.tsx
 │   │   │   ├── InstructionAudio.tsx
 │   │   │   ├── InstructionCard.tsx
 │   │   │   └── ProgressIndicator.tsx
+│   │   ├── contact/                        # Formulario accesible de contacto
+│   │   │   └── ContactForm.tsx
 │   │   ├── guides/                         # Motor reutilizable de guías
 │   │   │   ├── DynamicForm.tsx
 │   │   │   ├── DynamicReview.tsx
 │   │   │   ├── GuideCard.tsx
 │   │   │   ├── GuideEngine.tsx
 │   │   │   └── index.ts
+│   │   ├── home/                           # Secciones modulares de la landing y PartnerSlider
 │   │   ├── icons/                          # Iconos SVG accesibles
 │   │   ├── ui/                             # Button, Card, Breadcrumbs, SkipLink, SuccessModal
 │   │   ├── Alpi.tsx
-│   │   └── Footer.tsx
+│   │   ├── Footer.tsx
+│   │   └── Header.tsx
 │   ├── data/
 │   │   └── guides/                         # Configuración de cada guía + registro
 │   │       ├── appointment-request.tsx
@@ -266,8 +289,10 @@ pasito/
 │   ├── hooks/
 │   │   └── useGuide.ts                     # Estado y validación del motor de guías
 │   ├── lib/
+│   │   ├── contact-validation.ts           # Validación y sanitización compartida de contacto
 │   │   ├── instructions.ts                 # Whitelist de textos para Polly
-│   │   └── polly.ts                        # Cliente Amazon Polly (solo servidor)
+│   │   ├── polly.ts                        # Cliente Amazon Polly (solo servidor)
+│   │   └── ses.ts                          # Cliente Amazon SES (solo servidor)
 │   └── types/
 │       └── guide.ts                        # Tipos TypeScript del sistema de guías
 ├── .env.example                            # Plantilla de variables de entorno

@@ -1,0 +1,9 @@
+export { HomeHero } from './HomeHero';
+export { WhatIsPasito } from './WhatIsPasito';
+export { WhoIsPasitoFor } from './WhoIsPasitoFor';
+export { WhatCanYouDo } from './WhatCanYouDo';
+export { HowItWorks } from './HowItWorks';
+export { AccessibilitySection } from './AccessibilitySection';
+export { AlpiMessage } from './AlpiMessage';
+export { PartnerSlider } from './PartnerSlider';
+export { HomeCTA } from './HomeCTA';

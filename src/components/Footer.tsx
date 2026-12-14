@@ -10,8 +10,8 @@ import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="py-8 px-4 mt-auto border-t-2 border-[var(--color-purple)] bg-white">
-      <div className="max-w-4xl mx-auto">
+    <footer className="py-8 px-4 sm:px-6 lg:px-8 mt-auto border-t-2 border-[var(--color-purple)] bg-white">
+      <div className="max-w-6xl mx-auto">
 
         {/* Main content */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
@@ -19,12 +19,12 @@ export function Footer() {
           {/* Left: Brand */}
           <div className="flex items-center gap-3">
             <div
-              className="w-12 h-12 rounded-full flex items-center justify-center shadow-md overflow-hidden"
+              className="w-12 h-12 rounded-full flex items-center justify-center shadow-md overflow-hidden shrink-0"
               aria-hidden="true"
             >
               <Image
                 src="/images/alpi.png"
-                alt="Alpi, tu guía amigable que te acompaña paso a paso."
+                alt=""
                 width={48}
                 height={48}
                 loading="eager"
@@ -37,10 +37,38 @@ export function Footer() {
                 Pasito
               </p>
               <p className="text-xs text-[var(--color-purple-light)] m-0">
-                Aprende paso a paso
+                Tecnología que acompaña, no que excluye.
               </p>
             </div>
           </div>
+
+          {/* Center: Internal Navigation */}
+          <nav aria-label="Navegación del pie de página" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link
+              href="/"
+              className="text-sm font-semibold text-[var(--color-purple)] hover:text-[var(--color-blue)]  py-1.5 px-2 rounded-lg min-h-[44px] inline-flex items-center"
+            >
+              Inicio
+            </Link>
+            <Link
+              href="/guides"
+              className="text-sm font-semibold text-[var(--color-purple)] hover:text-[var(--color-blue)]  py-1.5 px-2 rounded-lg min-h-[44px] inline-flex items-center"
+            >
+              Guías
+            </Link>
+            <Link
+              href="/activity"
+              className="text-sm font-semibold text-[var(--color-purple)] hover:text-[var(--color-blue)]  py-1.5 px-2 rounded-lg min-h-[44px] inline-flex items-center"
+            >
+              Comenzar recorrido
+            </Link>
+            <Link
+              href="/contacto"
+              className="text-sm font-bold text-[var(--color-blue)] hover:text-[var(--color-purple)]  py-1.5 px-3 rounded-lg bg-[var(--color-lavender)] min-h-[44px] inline-flex items-center"
+            >
+              Contacto
+            </Link>
+          </nav>
 
           {/* Right: Developer credit */}
           <div className="text-center md:text-right">
@@ -50,7 +78,7 @@ export function Footer() {
                 href="https://www.linkedin.com/in/orlibetdungonzalez/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[var(--color-turquoise)] hover:text-[var(--color-turquoise-dark)] transition-colors"
+                className="font-semibold text-[var(--color-blue)] hover:text-[var(--color-purple)] transition-colors"
               >
                 Orli Dum
               </Link>

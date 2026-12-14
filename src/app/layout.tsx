@@ -9,6 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: "Pasito - Aprende paso a paso",
   description:
     "Instrucciones digitales simples y accesibles, diseñadas para todos. Recorridos guiados paso a paso con audio y texto claro.",

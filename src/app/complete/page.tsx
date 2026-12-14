@@ -1,11 +1,10 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import Image from 'next/image';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { SkipLink } from '@/components/ui/SkipLink';
+import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Alpi } from '@/components/Alpi';
 import { CheckIcon, RefreshIcon, HomeIcon, HeartIcon } from '@/components/icons';
@@ -29,30 +28,7 @@ export default function CompletePage() {
 
       <div className="min-h-screen flex flex-col">
         {/* Header */}
-        <header className="py-4 sm:py-5 px-4 sm:px-6 lg:px-8 border-b-2 border-[var(--color-purple)] bg-white">
-          <div className="max-w-5xl mx-auto">
-            <Link href="/" className="flex items-center gap-3 no-underline">
-              <div
-                className="w-12 h-12 rounded-full flex items-center justify-center shadow-md overflow-hidden"
-                aria-hidden="true"
-              >
-                <Image
-                  src="/images/alpi.png"
-                  alt=""
-                  width={48}
-                  height={48}
-                  loading="eager"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div>
-                <span className="text-xl font-bold text-[var(--color-purple)]">
-                  Pasito
-                </span>
-              </div>
-            </Link>
-          </div>
-        </header>
+        <Header />
 
         {/* Main content */}
         <main

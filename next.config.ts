@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     },
   },
   // Forzar que @aws-sdk se trate como módulo externo del servidor
-  serverExternalPackages: ['@aws-sdk/client-polly'],
+  serverExternalPackages: ['@aws-sdk/client-polly', '@aws-sdk/client-ses'],
 };
 
 export default nextConfig;

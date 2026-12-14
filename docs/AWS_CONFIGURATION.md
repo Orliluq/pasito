@@ -12,7 +12,19 @@ Este documento explica cómo configurar Amazon Polly y las credenciales AWS para
 
 > **Nota sobre disponibilidad regional:** No todas las regiones AWS soportan voces neurales. La voz Mia con motor neural está disponible en regiones seleccionadas como us-west-2, eu-west-1, y ap-southeast-1. us-east-1 puede estar bloqueada por políticas SCP organizacionales.
 
-### 2. AWS Amplify Hosting
+### 2. Amazon SES (Simple Email Service)
+- **Propósito:** Envío real de mensajes desde el formulario de `/contacto` (`/api/contact`)
+- **SDK:** `@aws-sdk/client-ses` (usando la cadena de credenciales por defecto)
+- **Variables de entorno requeridas en servidor:**
+  - `AWS_REGION`: Región de AWS donde está configurado SES (ej. `us-west-2`)
+  - `CONTACT_FROM_EMAIL`: Dirección remitente verificada en Amazon SES
+  - `CONTACT_TO_EMAIL`: Dirección de destino que recibirá los mensajes
+- **Condiciones importantes de Amazon SES:**
+  - **Identidad verificada:** El correo `CONTACT_FROM_EMAIL` (o su dominio) debe estar verificado en Amazon SES.
+  - **Modo Sandbox:** En cuentas nuevas de SES (modo sandbox), **tanto `CONTACT_FROM_EMAIL` como `CONTACT_TO_EMAIL` deben estar verificados** en SES para poder entregar correos. Para enviar a destinatarios arbitrarios o fuera de identidades verificadas es necesario solicitar salida del sandbox en AWS Console.
+  - Si falta `CONTACT_FROM_EMAIL` o `CONTACT_TO_EMAIL`, `/api/contact` responde `503` con un aviso honesto sin simular entregas exitosas.
+
+### 3. AWS Amplify Hosting
 - **Propósito:** Hosting de aplicación Next.js con SSR
 - **Características:**
   - CI/CD automático desde Git
@@ -127,13 +139,16 @@ $env:AWS_PROFILE="pasito-dev"  # Windows PowerShell
        {
          "Effect": "Allow",
          "Action": [
-           "polly:SynthesizeSpeech"
+           "polly:SynthesizeSpeech",
+           "ses:SendEmail"
          ],
          "Resource": "*"
        }
      ]
    }
    ```
+
+   > Si deseas restringir `ses:SendEmail` a una identidad específica, puedes reemplazar `"*"` en `Resource` únicamente en un `Statement` separado con el ARN de la identidad SES verificada.
 
 4. **Nombre del Role:**
    - `PasitoAmplifySSRRole`
@@ -173,11 +188,13 @@ $env:AWS_PROFILE="pasito-dev"  # Windows PowerShell
    - En Amplify Console → App Settings → General
    - Service Role → Usar `PasitoAmplifySSRRole`
 
-4. **Variables de Entorno (Opcional):**
+4. **Variables de Entorno:**
    - En Amplify Console → App Settings → Environment Variables
-   - Agregar solo si necesitas cambiar la región:
+   - Agregar las variables necesarias según los servicios que utilices:
      ```
      AWS_REGION=us-west-2
+     CONTACT_FROM_EMAIL=no-reply@tu-dominio-verificado.com
+     CONTACT_TO_EMAIL=soporte@tu-dominio-verificado.com
      ```
 
 5. **Deploy:**

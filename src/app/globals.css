@@ -59,53 +59,54 @@
 }
 
 /* Global styles */
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-body {
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 1.6;
-  min-height: 100vh;
-}
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
 
-/* Accessible focus styles */
-*:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus);
-  outline-offset: var(--focus-ring-offset);
-  border-radius: 4px;
-}
+  /* Accessible focus styles */
+  *:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: 4px;
+  }
 
-/* Remove default button styles and ensure consistency */
-button {
-  font-family: inherit;
-  font-size: inherit;
-}
+  /* Remove default button styles and ensure consistency */
+  button {
+    font-family: inherit;
+    font-size: inherit;
+  }
 
-/* Ensure good contrast for links */
-a {
-  color: var(--color-primary);
-  text-decoration: var(--color-text);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 2px;
-}
+  /* Ensure good contrast for links */
+  a {
+    color: var(--color-blue);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
 
-a:hover {
-  color: var(--color-primary-hover);
-}
+  a:hover {
+    color: var(--color-purple);
+  }
 
-a:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus);
-  outline-offset: var(--focus-ring-offset);
-  border-radius: 2px;
+  a:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: 4px;
+  }
 }
 
 /* Skip link - visible on focus - Editorial purple */
@@ -140,6 +141,9 @@ a:focus-visible {
 
 /* Smooth transitions for interactive elements */
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 
   button,
   a,

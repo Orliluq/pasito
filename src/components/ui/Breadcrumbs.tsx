@@ -53,7 +53,7 @@ export function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
               ) : (
                 <Link
                   href={item.href}
-                  className="text-[var(--color-purple-light)] hover:text-[var(--color-turquoise)] transition-colors no-underline font-medium"
+                  className="text-[var(--color-purple-light)] hover:text-[var(--color-turquoise)] transition-colors  font-medium"
                 >
                   {item.label}
                 </Link>

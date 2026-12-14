@@ -43,7 +43,7 @@ export default function ActivityPage() {
           <div className="max-w-5xl mx-auto">
             <div className="flex items-center justify-between">
               {/* Logo */}
-              <Link href="/" className="flex items-center gap-3 no-underline">
+              <Link href="/" className="flex items-center gap-3 ">
                 <Image
                   src="/images/alpi.png"
                   alt="Alpi te acompaña durante el recorrido"

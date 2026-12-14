@@ -5,10 +5,10 @@
  * elija qué actividad quiere practicar.
  */
 
-import Link from 'next/link';
 import Image from 'next/image';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { GuideCard } from '@/components/guides';
 import { getAllGuides } from '@/data/guides';
@@ -27,25 +27,7 @@ export default function GuidesPage() {
 
       <div className="min-h-screen flex flex-col">
         {/* Header */}
-        <header className="py-5 px-4 md:px-8 border-b-2 border-[var(--color-purple)] bg-white">
-          <div className="max-w-6xl mx-auto">
-            <Link href="/" className="flex items-center gap-3 no-underline">
-              <Image
-                src="/images/alpi.png"
-                alt="Alpi, tu guía amigable"
-                width={48}
-                height={48}
-                loading="eager"
-                className="w-12 h-12 shrink-0 object-contain"
-              />
-              <div>
-                <span className="text-xl font-bold text-[var(--color-purple)]">
-                  Pasito
-                </span>
-              </div>
-            </Link>
-          </div>
-        </header>
+        <Header />
 
         {/* Main content */}
         <main

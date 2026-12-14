@@ -19,8 +19,8 @@ export default function NotFound() {
       <div className="min-h-screen flex flex-col">
         {/* Header */}
         <header className="py-4 sm:py-5 px-4 sm:px-6 lg:px-8 border-b-2 border-[var(--color-purple)] bg-white">
-          <div className="max-w-5xl mx-auto">
-            <Link href="/" className="inline-flex items-center gap-3 no-underline">
+          <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
+            <Link href="/" className="inline-flex items-center gap-3 ">
               <Image
                 src="/images/alpi.png"
                 alt="Alpi, tu guía amigable"
@@ -35,6 +35,27 @@ export default function NotFound() {
                 </span>
               </div>
             </Link>
+
+            <nav aria-label="Navegación principal" className="flex items-center gap-2 sm:gap-3">
+              <Link
+                href="/"
+                className=" px-3 py-2 rounded-xl font-bold text-sm sm:text-base text-[var(--color-purple)] hover:bg-[var(--color-lavender)] min-h-[44px] inline-flex items-center"
+              >
+                Inicio
+              </Link>
+              <Link
+                href="/guides"
+                className=" px-3 py-2 rounded-xl font-bold text-sm sm:text-base text-[var(--color-purple)] hover:bg-[var(--color-lavender)] min-h-[44px] inline-flex items-center"
+              >
+                Guías
+              </Link>
+              <Link
+                href="/contacto"
+                className=" px-3 py-2 rounded-xl font-bold text-sm sm:text-base text-[var(--color-blue)] hover:bg-[var(--color-lavender)] min-h-[44px] inline-flex items-center"
+              >
+                Contacto
+              </Link>
+            </nav>
           </div>
         </header>
 
@@ -99,7 +120,7 @@ export default function NotFound() {
                   <div className="pt-5 border-t border-[var(--color-lavender-dark)] flex flex-col gap-3">
                     <Link
                       href="/"
-                      className="no-underline w-full inline-flex items-center justify-center gap-2 font-bold rounded-xl transition-all duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 bg-[var(--color-blue)] text-white hover:bg-[var(--color-blue-dark)] focus-visible:outline-[var(--color-blue)] active:scale-95 shadow-lg hover:shadow-xl hover:scale-[1.01] px-6 sm:px-8 py-4 text-lg sm:text-xl min-h-[54px] sm:min-h-[60px]"
+                      className=" w-full inline-flex items-center justify-center gap-2 font-bold rounded-xl transition-all duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 bg-[var(--color-blue)] text-white hover:bg-[var(--color-blue-dark)] focus-visible:outline-[var(--color-blue)] active:scale-95 shadow-lg hover:shadow-xl hover:scale-[1.01] px-6 sm:px-8 py-4 text-lg sm:text-xl min-h-[54px] sm:min-h-[60px]"
                       aria-label="Volver a la página de inicio"
                     >
                       <HomeIcon size={22} className="text-white shrink-0" />
@@ -108,7 +129,7 @@ export default function NotFound() {
 
                     <Link
                       href="/guides"
-                      className="no-underline w-full inline-flex items-center justify-center gap-2 font-extrabold rounded-xl transition-all duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 bg-[var(--color-yellow)] text-[var(--color-purple)] hover:bg-[var(--color-yellow-dark)] focus-visible:outline-[var(--color-yellow)] active:scale-95 shadow-lg hover:shadow-xl hover:scale-[1.01] px-6 sm:px-8 py-4 text-lg sm:text-xl min-h-[54px] sm:min-h-[60px]"
+                      className=" w-full inline-flex items-center justify-center gap-2 font-extrabold rounded-xl transition-all duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 bg-[var(--color-yellow)] text-[var(--color-purple)] hover:bg-[var(--color-yellow-dark)] focus-visible:outline-[var(--color-yellow)] active:scale-95 shadow-lg hover:shadow-xl hover:scale-[1.01] px-6 sm:px-8 py-4 text-lg sm:text-xl min-h-[54px] sm:min-h-[60px]"
                       aria-label="Ver todas las guías disponibles"
                     >
                       <span className="text-[var(--color-purple)]">Ver todas las guías</span>
