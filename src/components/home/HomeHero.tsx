@@ -71,12 +71,13 @@ export function HomeHero() {
                   alt="Alpi sonriendo para darte la bienvenida"
                   width={64}
                   height={64}
-                  loading="eager"
+                  priority
+                  quality={90}
                   className="w-full h-full object-contain"
                 />
               </div>
               <p className="text-base font-medium text-[var(--color-purple)] m-0 leading-relaxed text-center sm:text-left">
-                «¡Hola! Soy Alpi. No tienes que saberlo todo, vamos a descubrirlo juntos».
+                "¡Hola! Soy Alpi. No tienes que saberlo todo, vamos a descubrirlo juntos".
               </p>
             </div>
 
@@ -95,9 +96,9 @@ export function HomeHero() {
                   alt="Alpi acompañando con entusiasmo a una persona mayor mientras aprende a usar Pasito en su computadora portátil"
                   width={1024}
                   height={1024}
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                  quality={90}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
                   className="w-full h-auto object-cover"
                 />
               </div>

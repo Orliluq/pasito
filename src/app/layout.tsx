@@ -6,6 +6,10 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
+  preload: true,
+  fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+  adjustFontFallback: true,
+  variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
@@ -33,6 +37,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: '#340458',
 };
 
 export default function RootLayout({
@@ -41,8 +46,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${inter.className} h-full`}>
-      <body className="min-h-full flex flex-col antialiased">
+    <html lang="es" className={`${inter.variable} h-full`} data-scroll-behavior="smooth">
+      <body className={`${inter.className} min-h-full flex flex-col antialiased`}>
         {children}
       </body>
     </html>

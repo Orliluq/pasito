@@ -85,7 +85,9 @@ export function WhoIsPasitoFor() {
                   alt={item.imageAlt}
                   width={640}
                   height={480}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  quality={80}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                  loading="lazy"
                   className={`w-full h-full ${
                     item.image === '/images/alpi.png' ? 'object-contain p-4 bg-white' : 'object-cover'
                   }`}

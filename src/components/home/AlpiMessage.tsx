@@ -46,7 +46,7 @@ export function AlpiMessage() {
 
               <blockquote className="m-0 bg-[var(--color-lavender)] border-l-4 border-[var(--color-turquoise)] rounded-r-2xl p-5 text-left">
                 <p className="text-lg sm:text-xl font-extrabold text-[var(--color-purple)] m-0 leading-snug">
-                  «No tienes que saberlo todo. Solo necesitas dar el primer pasito».
+                  "No tienes que saberlo todo. Solo necesitas dar el primer pasito".
                 </p>
               </blockquote>
             </div>

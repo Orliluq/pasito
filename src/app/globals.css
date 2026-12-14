@@ -34,6 +34,11 @@
   --color-focus: var(--color-turquoise);
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
+
+  /* Performance - Contenido crítico */
+  font-display: swap;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @theme inline {
@@ -67,6 +72,7 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -76,6 +82,10 @@
     font-size: 18px;
     line-height: 1.6;
     min-height: 100vh;
+    /* Performance: activar aceleración por hardware */
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 
   /* Accessible focus styles */
@@ -106,6 +116,12 @@
     outline: var(--focus-ring-width) solid var(--color-focus);
     outline-offset: var(--focus-ring-offset);
     border-radius: 4px;
+  }
+
+  /* Optimización de imágenes */
+  img {
+    max-width: 100%;
+    height: auto;
   }
 }
 
@@ -149,6 +165,13 @@
   a,
   .card {
     transition: all 200ms ease-in-out;
+    /* Performance: preparar para transiciones */
+    will-change: transform, opacity;
+  }
+
+  /* Optimizar animaciones con will-change solo cuando sea necesario */
+  .animate-on-hover:hover {
+    will-change: transform;
   }
 
   /* Gentle float animation for Alpi */
@@ -156,50 +179,55 @@
 
     0%,
     100% {
-      transform: translateY(0px);
+      transform: translateY(0) translateZ(0);
     }
 
     50% {
-      transform: translateY(-8px);
+      transform: translateY(-8px) translateZ(0);
     }
   }
 
   .alpi-float {
     animation: float 3s ease-in-out infinite;
+    /* Performance: usar GPU para animaciones suaves */
+    transform: translateZ(0);
+    will-change: transform;
   }
 
   /* Fade in animation */
   @keyframes fadeIn {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(10px) translateZ(0);
     }
 
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) translateZ(0);
     }
   }
 
   .fade-in {
     animation: fadeIn 400ms ease-out;
+    transform: translateZ(0);
   }
 
   /* Slide in animation for steps */
   @keyframes slideIn {
     from {
       opacity: 0;
-      transform: translateX(-20px);
+      transform: translateX(-20px) translateZ(0);
     }
 
     to {
       opacity: 1;
-      transform: translateX(0);
+      transform: translateX(0) translateZ(0);
     }
   }
 
   .slide-in {
     animation: slideIn 350ms ease-out;
+    transform: translateZ(0);
   }
 
   /* Bounce animation para modal de éxito */
@@ -207,24 +235,25 @@
 
     0%,
     100% {
-      transform: translateY(0);
+      transform: translateY(0) translateZ(0);
     }
 
     25% {
-      transform: translateY(-15px);
+      transform: translateY(-15px) translateZ(0);
     }
 
     50% {
-      transform: translateY(0);
+      transform: translateY(0) translateZ(0);
     }
 
     75% {
-      transform: translateY(-8px);
+      transform: translateY(-8px) translateZ(0);
     }
   }
 
   .animate-bounce-once {
     animation: bounceOnce 600ms ease-out;
+    transform: translateZ(0);
   }
 }
 

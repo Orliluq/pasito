@@ -79,6 +79,16 @@ const PARTNERS: PartnerItem[] = [
     logoTagline: 'AI-powered development',
     icon: '/images/icons/kiro.svg',
   },
+  {
+    name: 'Amazon SES',
+    classification: 'Servicio de correo electrónico',
+    description: 'Servicio de AWS para enviar y recibir correos electrónicos. En Pasito, permite gestionar los mensajes de contacto, soporte y sugerencias.',
+    href: 'https://console.aws.amazon.com/ses/home',
+    badgeStyle: 'bg-[var(--color-lavender)] text-[var(--color-purple-light)]',
+    wordmarkAccent: 'border-t-4 border-t-[var(--color-yellow-dark)]',
+    logoTagline: 'Email & notifications',
+    icon: '/images/icons/ses.png'
+  },
 ];
 
 function subscribeReducedMotion(callback: () => void) {
@@ -195,7 +205,10 @@ export function PartnerSlider() {
                 alt=""
                 width={56}
                 height={56}
+                quality={85}
+                sizes="56px"
                 unoptimized={partner.icon.endsWith('.svg')}
+                loading="lazy"
                 className="max-w-full max-h-full w-auto h-auto object-contain"
               />
             </div>

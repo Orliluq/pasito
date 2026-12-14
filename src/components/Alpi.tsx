@@ -79,8 +79,10 @@ export function Alpi({
           alt=""
           width={imageSizes[size]}
           height={imageSizes[size]}
+          quality={90}
+          sizes={`${imageSizes[size]}px`}
           className="w-full h-full object-contain"
-          priority
+          priority={size === 'xl'}
         />
       </div>
 

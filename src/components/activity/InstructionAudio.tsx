@@ -131,10 +131,38 @@ export function InstructionAudio({
 
       // Cachear el audio
       setAudioUrl(data.audio);
-      setAudioState('idle');
 
-      // Reproducir inmediatamente
-      setTimeout(() => playAudio(), 100);
+      // Crear y reproducir el audio inmediatamente
+      if (!audioRef.current) {
+        audioRef.current = new Audio(data.audio);
+
+        // Event listeners
+        audioRef.current.addEventListener('play', () => {
+          setAudioState('playing');
+        });
+
+        audioRef.current.addEventListener('pause', () => {
+          setAudioState('paused');
+        });
+
+        audioRef.current.addEventListener('ended', () => {
+          setAudioState('idle');
+        });
+
+        audioRef.current.addEventListener('error', () => {
+          setAudioState('error');
+          setErrorMessage('Error al reproducir el audio');
+        });
+      } else {
+        audioRef.current.src = data.audio;
+      }
+
+      // Reproducir inmediatamente y el evento 'play' actualizará el estado
+      audioRef.current.play().catch((error) => {
+        console.error('[InstructionAudio] Play error:', error);
+        setAudioState('error');
+        setErrorMessage('No se pudo reproducir el audio');
+      });
 
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {

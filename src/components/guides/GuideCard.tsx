@@ -50,6 +50,8 @@ export function GuideCard({ guide }: GuideCardProps) {
             alt={guide.imageAlt || guide.title}
             width={120}
             height={120}
+            quality={85}
+            sizes="120px"
             className="object-contain"
           />
         </div>
