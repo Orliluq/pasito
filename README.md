@@ -179,7 +179,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 aws configure --profile pasito-dev
 ```
 
-Ver `AWS-SETUP.md` para instrucciones detalladas.
+Ver [AWS Configuration](./docs/AWS_CONFIGURATION.md) para instrucciones detalladas.
 
 5. **Ejecutar en desarrollo**
 
@@ -443,11 +443,12 @@ Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
 
 ## 📚 Documentación Adicional
 
-- [AWS Setup Guide](./AWS-SETUP.md) - Configurar credenciales AWS
 - [Deployment Guide](./DEPLOYMENT-GUIDE.md) - Deploy a producción
-- [Pre-Deploy Checklist](./PRE-DEPLOY-CHECKLIST.md) - Verificación antes de deploy
 - [Performance Optimization](./PERFORMANCE-OPTIMIZATION.md) - Optimizaciones aplicadas
-- [Final Verification Report](./FINAL-VERIFICATION-REPORT.md) - Reporte completo
+- [Next Steps](./NEXT-STEPS.md) - Pasos siguientes
+- [AWS Configuration](./docs/AWS_CONFIGURATION.md) - Configuración AWS
+- [Design Tokens](./docs/DESIGN_TOKENS.md) - Sistema de diseño
+- [Requirements](./docs/requirements.md) - Requerimientos del proyecto
 
 ---
 
