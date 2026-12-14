@@ -19,6 +19,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Amazon_Polly-Neural-FF9900?logo=amazonaws&logoColor=white" alt="Amazon Polly Neural" />
+  <img src="https://img.shields.io/badge/Amazon_SES-Transactional_Email-FF9900?logo=amazonaws&logoColor=white" alt="Amazon SES" />
   <img src="https://img.shields.io/badge/AWS_SDK-JavaScript_v3-FF9900?logo=amazonaws&logoColor=white" alt="AWS SDK" />
   <img src="https://img.shields.io/badge/Accessibility-WCAG_2.1_AA-40CFC3" alt="Accessibility WCAG 2.1 AA" />
   <img src="https://img.shields.io/badge/Responsive-Mobile_%26_Desktop-7ED957" alt="Responsive Design" />
@@ -50,10 +51,11 @@ Pasito cuenta con un **motor genérico de guías basado en configuración** (`sr
 ### 🧩 Experiencia de Usuario y Diseño
 
 - 🦙 **Alpi, tu compañera guía:** acompaña en la landing principal, en cada paso del recorrido, en la finalización, en contacto y en la página 404 con mensajes claros y cercanos.
-- 🏡 **Landing page inclusiva y modular (`/`):** presenta qué es Pasito, a quién acompaña, qué actividades prácticas ofrece, cómo funciona, sus características de accesibilidad, el slider «Aliados y tecnología detrás de Pasito» y el mensaje emocional de Alpi.
+- 🧭 **Navegación principal responsive (`Header`):** enlaces accesibles a `Inicio`, `Guías`, `Recorrido` y `Contacto` con estado activo (`aria-current="page"`) y menú móvil desplegable.
+- 🏡 **Landing page inclusiva y modular (`/`):** presenta qué es Pasito, a quién acompaña, qué actividades prácticas ofrece (*Aprender*, *Gestionar*, *Organizar*), cómo funciona en 4 pasos, sus características de accesibilidad, el carrusel «Aliados y tecnología detrás de Pasito», el mensaje emocional de Alpi y el CTA final.
 - 📐 **Layout horizontal responsive:** tarjetas de pasos (`InstructionCard`), finalización (`/complete`), contacto (`/contacto`), modal de éxito y página 404 optimizadas en **dos columnas en tablet/escritorio (`md:+`)** y **apilado vertical en móviles**.
-- 🤝 **Slider de aliados y tecnología:** carrusel accesible con navegación por teclado (`Tab`, flechas izquierda/derecha), botones `Anterior`/`Siguiente`, respeto por `prefers-reduced-motion` y enlaces externos seguros.
-- ✉️ **Página de contacto funcional (`/contacto` + `/api/contact`):** formulario accesible con validación en cliente y servidor, protección anti-spam (honeypot y límite de tamaño) y envío real mediante **Amazon SES**.
+- 🤝 **Carrusel de aliados y tecnología (`PartnerSlider`):** carrusel automático continuo que se pausa al pasar el cursor, enfocar o tocar, con logotipos locales oficiales (`AWS`, `Código Facilito`, `ROXS.dev`, `Amazon Polly`, `AWS Amplify` y `Kiro`), controles `Pausar/Reanudar`, `Anterior/Siguiente`, navegación por teclado, respeto por `prefers-reduced-motion` y aviso claro de redirección en nueva pestaña.
+- ✉️ **Página de contacto funcional (`/contacto` + `/api/contact`):** formulario accesible con layout horizontal de dos columnas arriba (Alpi junto a *«¿En qué podemos ayudarte?»*) y campos completos debajo, validación en cliente y servidor, protección anti-spam (honeypot y límite de 16 KB) y envío real mediante **Amazon SES**.
 - 🃏 **Catálogo de guías (`/guides`):** grilla de tarjetas (`GuideCard`) con tiempo estimado, cantidad de pasos, categoría e ilustración.
 - 🔊 **Audio narrado opcional:** integración segura con Amazon Polly (`Mia`, `neural`, `es-MX`) con estados de carga, pausa, detención, reintento y fallback completo a texto.
 - 📝 **Formularios y revisión dinámicos:** validación accesible en tiempo real (`DynamicForm`) y resumen editable antes de confirmar (`DynamicReview`).
@@ -242,6 +244,13 @@ pasito/
 │       │   ├── img-2.jpeg
 │       │   ├── img-3.jpeg
 │       │   └── img-4.jpeg
+│       ├── icons/                          # Logotipos de aliados y tecnologías del slider
+│       │   ├── amplify.svg
+│       │   ├── aws.svg
+│       │   ├── facilito.png
+│       │   ├── kiro.svg
+│       │   ├── polly.png
+│       │   └── roxs.png
 │       └── guides/                         # Ilustraciones para tarjetas de guías
 │           ├── cita.png
 │           ├── documentos.png
@@ -275,6 +284,16 @@ pasito/
 │   │   │   ├── GuideEngine.tsx
 │   │   │   └── index.ts
 │   │   ├── home/                           # Secciones modulares de la landing y PartnerSlider
+│   │   │   ├── AccessibilitySection.tsx
+│   │   │   ├── AlpiMessage.tsx
+│   │   │   ├── HomeCTA.tsx
+│   │   │   ├── HomeHero.tsx
+│   │   │   ├── HowItWorks.tsx
+│   │   │   ├── PartnerSlider.tsx
+│   │   │   ├── WhatCanYouDo.tsx
+│   │   │   ├── WhatIsPasito.tsx
+│   │   │   ├── WhoIsPasitoFor.tsx
+│   │   │   └── index.ts
 │   │   ├── icons/                          # Iconos SVG accesibles
 │   │   ├── ui/                             # Button, Card, Breadcrumbs, SkipLink, SuccessModal
 │   │   ├── Alpi.tsx
@@ -311,7 +330,9 @@ pasito/
 
 ---
 
-## 🧪 Probar el Endpoint de Audio
+## 🧪 Probar los Endpoints
+
+### Audio (`/api/speech`)
 
 ```bash
 curl -X POST http://localhost:3000/api/speech \
@@ -327,15 +348,26 @@ Respuesta esperada:
 }
 ```
 
+### Contacto (`/api/contact`)
+
+```bash
+curl -X POST http://localhost:3000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ana Prueba","email":"ana@example.com","inquiryType":"ayuda","subject":"Consulta","message":"Mensaje de prueba para verificar el endpoint."}'
+```
+
+- Con Amazon SES configurado (`CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `AWS_REGION` y permisos `ses:SendEmail`): devuelve `200` con confirmación real.
+- Sin configuración de SES en el entorno: devuelve `503` indicando honestamente que el servicio de correo no está disponible.
+
 ---
 
 ## 🎨 Identidad Visual
 
-- **Morado (`#340458`):** estructura y textos principales
-- **Turquesa (`#14CBC8`):** acentos y progreso
-- **Azul (`#004d8a`):** acciones primarias
+- **Morado (`#340458`) y Morado claro (`#4A0070`):** estructura y textos principales
+- **Turquesa (`#14CBC8`) y Turquesa oscuro (`#10A8A6`):** acentos, bordes y progreso
+- **Azul (`#004D8A`):** acciones primarias y enlaces
 - **Amarillo (`#FFD737`):** acciones secundarias y énfasis
-- **Lavanda (`#F4F0FA`):** fondos suaves
+- **Lavanda (`#F4F0FA`), Lavanda oscuro (`#E6DEFF`) y Gris claro (`#F8F7FB`):** superficies y fondos alternados
 
 ---
 
