@@ -3,7 +3,7 @@
 ## Información del Proyecto
 
 **Nombre:** Pasito  
-**Hackathon:** AWS desde Cero - Código Facilito  
+**Hackathon:** AWS - Código Facilito  
 **Propósito:** Reducir barreras digitales para personas mayores y con necesidades de accesibilidad mediante recorridos guiados paso a paso.
 
 ---

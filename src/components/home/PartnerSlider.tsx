@@ -30,7 +30,7 @@ const PARTNERS: PartnerItem[] = [
   {
     name: 'Código Facilito',
     classification: 'Aliado formativo',
-    description: 'Comunidad e impulso educativo detrás del Hackathon AWS desde Cero.',
+    description: 'Comunidad e impulso educativo detrás del Hackathon AWS.',
     href: 'https://codigofacilito.com/',
     badgeStyle: 'bg-[var(--color-yellow-light)] text-[var(--color-purple)]',
     wordmarkAccent: 'border-t-4 border-t-[var(--color-turquoise)]',

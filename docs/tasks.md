@@ -638,4 +638,4 @@ Para dudas sobre el proyecto, consultar:
 - Este documento (`tasks.md`) - Lista de tareas pendientes
 
 **Repositorio:** (agregar URL cuando esté disponible)  
-**Hackathon:** AWS desde Cero - Código Facilito
+**Hackathon:** AWS - Código Facilito

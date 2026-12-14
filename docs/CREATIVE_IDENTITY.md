@@ -187,7 +187,7 @@ import { Footer } from '@/components/Footer';
 - Developer credit: "Desarrollado por Orli Dum" (linked to LinkedIn)
 - Tagline: "Code with heart — Create with soul."
 - Copyright: "© 2026 Pasito. Todos los derechos reservados."
-- Context: "Hackathon AWS desde Cero · Código Facilito"
+- Context: "Hackathon AWS · Código Facilito"
 
 ---
 
