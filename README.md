@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="./public/images/icon.png" alt="Alpi, mascota de Pasito" width="180" />
 </p>
@@ -13,7 +12,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js-16.5.1-black?logo=next.js" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
 </p>
@@ -21,90 +20,72 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Amazon_Polly-Neural-FF9900?logo=amazonaws&logoColor=white" alt="Amazon Polly Neural" />
   <img src="https://img.shields.io/badge/AWS_SDK-JavaScript_v3-FF9900?logo=amazonaws&logoColor=white" alt="AWS SDK" />
-  <img src="https://img.shields.io/badge/Accessibility-First-40CFC3" alt="Accessibility First" />
-  <img src="https://img.shields.io/badge/Responsive-Design-7ED957" alt="Responsive Design" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Sprint_1-Complete-success" alt="Sprint 1" />
-  <img src="https://img.shields.io/badge/Sprint_2-Complete-success" alt="Sprint 2" />
-  <img src="https://img.shields.io/badge/Sprint_3A-Integrated-blue" alt="Sprint 3A" />
-  <img src="https://img.shields.io/badge/AWS_Amplify-Pending-lightgrey" alt="AWS Amplify pending" />
+  <img src="https://img.shields.io/badge/Accessibility-WCAG_2.1_AA-40CFC3" alt="Accessibility WCAG 2.1 AA" />
+  <img src="https://img.shields.io/badge/Responsive-Mobile_%26_Desktop-7ED957" alt="Responsive Design" />
 </p>
 
 ---
 
-**Aprende paso a paso, sin complicaciones**
+**Aprende paso a paso, sin complicaciones.**
 
 ## 💜 ¿Qué es Pasito?
 
-Pasito es una aplicación web accesible diseñada para reducir barreras digitales mediante recorridos guiados paso a paso. Utiliza Amazon Polly para narrar instrucciones en español, priorizando accesibilidad (WCAG 2.1 AA) y simplicidad.
+Pasito es una aplicación web accesible diseñada para reducir barreras digitales mediante recorridos guiados paso a paso. Combina instrucciones visuales, diseño editorial de alto contraste y narración opcional en español con **Amazon Polly** (voz neural *Mia*, `es-MX`).
 
 Creado para el **Hackathon AWS desde Cero** de Código Facilito por **Orli Dum**.
 
 ---
 
-## ✨ Funcionalidades
+## ✨ Funcionalidades Principales
 
-- 🦙 **Alpi:** compañero visual que acompaña y orienta durante el recorrido.
-- 🧭 **Navegación guiada:** actividades organizadas en pasos sencillos.
-- 🔊 **Instrucciones por voz:** integración con Amazon Polly Neural.
-- 📖 **Contenido visual:** instrucciones escritas siempre disponibles.
-- 📝 **Formularios accesibles:** campos claros y validaciones.
-- ✅ **Revisión de información:** posibilidad de revisar antes de finalizar.
-- 📊 **Indicador de progreso:** orientación sobre el avance de la actividad.
-- ♿ **Accesibilidad:** navegación por teclado, etiquetas accesibles y controles comprensibles.
-- 📱 **Diseño responsive:** adaptación a diferentes tamaños de pantalla.
+### 🎯 Motor de Guías Reutilizable (`GuideEngine`)
 
+Pasito cuenta con un **motor genérico de guías basado en configuración** (`src/components/guides/GuideEngine.tsx`) que renderiza cualquier recorrido interactivo sin duplicar páginas ni lógica de navegación.
 
-## 🎯 Visión
+**Guías disponibles actualmente:**
+- 📚 **Inscripción en un curso gratuito** (`/guide/course-registration` y `/activity`) — 3 pasos visibles + confirmación (~5 min)
+- 🏥 **Solicitar una cita médica** (`/guide/appointment-request`) — 4 pasos visibles + confirmación (~6 min)
+- 📄 **Descargar un documento oficial** (`/guide/document-download`) — 4 pasos visibles + confirmación (~5 min)
 
-Queremos que más personas puedan utilizar la tecnología con confianza, autonomía y tranquilidad.
+### 🧩 Experiencia de Usuario y Diseño
 
-Porque cada pequeño avance cuenta. Y cuando la tecnología acompaña, cada paso abre nuevas posibilidades.
-
----
-
-## ✨ Características
-
-- 🎯 **Recorrido guiado de 4 pasos** para practicar inscripción a un curso
-- 🔊 **Narración de audio** con Amazon Polly (voz Mia, español latinoamericano)
-- ♿ **Accesibilidad prioritaria** (WCAG 2.1 AA)
-  - Navegación completa con teclado
-  - Compatible con lectores de pantalla
-  - Alto contraste y textos ajustables
-  - Controles de audio accesibles
-- 🎨 **Diseño editorial moderno** con identidad visual consistente
-- 📱 **Responsive** para móviles, tablets y escritorio
-- 🔒 **Seguro** - No recolecta información personal, todo es demostración
+- 🦙 **Alpi, tu compañera guía:** acompaña en la bienvenida, en cada paso del recorrido, en la finalización y en la página 404 con mensajes claros y cercanos.
+- 📐 **Layout horizontal responsive:** tarjetas de bienvenida, pasos de guía (`InstructionCard`), finalización (`/complete`), modal de éxito y página 404 optimizadas en **dos columnas en tablet/escritorio (`md:+`)** y **apilado vertical en móviles**.
+- 🃏 **Catálogo de guías (`/guides`):** grilla de tarjetas (`GuideCard`) con tiempo estimado, cantidad de pasos, categoría e ilustración.
+- 🔊 **Audio narrado opcional:** integración segura con Amazon Polly (`Mia`, `neural`, `es-MX`) con estados de carga, pausa, detención, reintento y fallback completo a texto.
+- 📝 **Formularios y revisión dinámicos:** validación accesible en tiempo real (`DynamicForm`) y resumen editable antes de confirmar (`DynamicReview`).
+- 📊 **Indicador de progreso:** muestra paso actual y porcentaje completado de forma responsive.
+- 🔍 **Página 404 personalizada (`/not-found`):** captura rutas inexistentes o guías inválidas (`notFound()`) con opciones claras para volver al inicio o ver el catálogo.
+- 🔒 **100% práctica segura:** no guarda ni envía datos personales reales.
 
 ---
 
 ## 🛠️ Stack Tecnológico
 
-- **Frontend:** Next.js 16 (App Router), React 19, TypeScript
-- **Estilos:** Tailwind CSS v4
-- **Backend:** Next.js Route Handlers (API Routes)
-- **AWS:**
-  - **Amazon Polly** - Text-to-Speech con voz neural Mia (es-MX)
-  - **AWS Amplify Hosting** - Despliegue con SSR y CI/CD
-- **SDK:** AWS SDK for JavaScript v3 (`@aws-sdk/client-polly`)
+### Frontend
+- **Framework:** Next.js `16.5.1` (App Router, Turbopack, `cacheComponents`, `partialPrefetching`)
+- **UI Library:** React `19.3.1`
+- **Lenguaje:** TypeScript `5` (strict mode)
+- **Estilos:** Tailwind CSS `4` (`@tailwindcss/turbopack`) con tokens CSS en `src/app/globals.css`
+
+### Backend & AWS
+- **API Route:** `POST /api/speech` (`src/app/api/speech/route.ts`)
+- **Text-to-Speech:** Amazon Polly Neural (`@aws-sdk/client-polly`)
+- **Seguridad:** whitelist estricta de IDs de instrucción en `src/lib/instructions.ts` (el cliente nunca envía texto arbitrario) y cadena de credenciales por defecto de AWS SDK (`POLLY_REGION`, por defecto `us-west-2`).
 
 ---
 
 ## 🚀 Inicio Rápido
 
-### Prerequisitos
+### Prerrequisitos
+- Node.js `18+` y `npm`
+- (Opcional, solo para audio con Polly) Cuenta AWS y AWS CLI configurado
 
-- Node.js 18+ y npm
-- Cuenta AWS con acceso a Amazon Polly
-- AWS CLI configurado (para desarrollo local)
-
-### Instalación
+### Instalación y Ejecución Local
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/tu-usuario/pasito.git
+   git clone https://github.com/Orliluq/pasito.git
    cd pasito
    ```
 
@@ -113,181 +94,199 @@ Porque cada pequeño avance cuenta. Y cuando la tecnología acompaña, cada paso
    npm install
    ```
 
-3. **Configurar credenciales AWS:**
-
-   **Opción A: AWS CLI (Recomendado)**
+3. **Configurar credenciales AWS (opcional para audio):**
    ```bash
    aws configure
    ```
-
-   **Opción B: Variables de entorno (opcional)**
+   Si deseas ajustar la región de Polly en local:
    ```bash
    cp .env.example .env.local
-   # Editar .env.local si necesitas cambiar la región
-   # AWS_REGION=us-east-1
+   # POLLY_REGION=us-west-2
    ```
-
-   ⚠️ **IMPORTANTE:** No agregar `AWS_ACCESS_KEY_ID` ni `AWS_SECRET_ACCESS_KEY` a `.env.local`. El proyecto usa el AWS SDK default credential provider chain.
+   > ⚠️ **Importante:** No agregues `AWS_ACCESS_KEY_ID` ni `AWS_SECRET_ACCESS_KEY` al repositorio. El proyecto usa la cadena de credenciales por defecto del AWS SDK. Si no hay credenciales configuradas, toda la app sigue funcionando con las instrucciones en texto.
 
 4. **Ejecutar en desarrollo:**
    ```bash
    npm run dev
    ```
+   Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-5. **Abrir en navegador:**
-   ```
-   http://localhost:3000
-   ```
-
-6. **Si ves error de audio:**
-
-   El error "⚠️ Configuración AWS requerida" significa que necesitas configurar credenciales AWS:
-
+5. **Comandos de verificación:**
    ```bash
-   aws configure
+   npm run lint          # ESLint
+   npx tsc --noEmit      # Verificación de tipos TypeScript
+   npm run build         # Build de producción
+   npm start             # Servidor de producción
    ```
 
-   Ver **[QUICK_START_AWS.md](./QUICK_START_AWS.md)** para solución paso a paso (5 minutos).
+---
+
+## 🗺️ Rutas de la Aplicación
+
+| Ruta | Descripción |
+| :--- | :--- |
+| `/` | Página de bienvenida horizontal responsive con Alpi, audio de bienvenida y accesos principales |
+| `/guides` | Catálogo de todas las guías disponibles |
+| `/guide/[guideId]` | Renderiza dinámicamente cualquier guía registrada (redirige a 404 si no existe) |
+| `/activity` | Recorrido guiado principal (`course-registration`) usando `GuideEngine` |
+| `/complete` | Pantalla de finalización con resumen de aprendizajes y audio |
+| `/api/speech` | Endpoint `POST` que sintetiza audio MP3 en base64 a partir de un `instructionId` válido |
+| `/*` (404) | Página `not-found.tsx` amigable para rutas o guías inválidas |
+
+---
+
+## 🧩 Cómo Agregar una Nueva Guía
+
+1. **Crea la configuración** en `src/data/guides/mi-guia.tsx`:
+
+```tsx
+import { Guide } from '@/types/guide';
+
+export const miGuia: Guide = {
+  id: 'mi-guia',
+  title: 'Mi guía personalizada',
+  description: 'Descripción breve de la actividad.',
+  category: 'tramites',
+  estimatedMinutes: 5,
+  image: '/images/guides/documentos.png',
+  imageAlt: 'Alpi te ayuda con esta guía',
+  steps: [
+    {
+      id: 'intro',
+      type: 'info',
+      title: '¡Comencemos!',
+      instruction: 'Instrucción clara y concisa para este paso.',
+      audioInstructionId: 'mi_guia_intro',
+      alpiMessage: '¡Hola! Te acompañaré paso a paso.',
+      alpiMood: 'happy', // 'happy' | 'excited' | 'curious' | 'proud'
+    },
+    {
+      id: 'form',
+      type: 'form',
+      title: 'Completa tus datos',
+      instruction: 'Llena los campos requeridos.',
+      audioInstructionId: 'mi_guia_form',
+      alpiMessage: 'Tómate tu tiempo.',
+      alpiMood: 'curious',
+      formFields: [
+        {
+          id: 'name',
+          type: 'text',
+          label: 'Nombre completo',
+          placeholder: 'Ejemplo: María García',
+          required: true,
+          validation: '^.{2,}$',
+          errorMessage: 'Por favor, escribe tu nombre (mínimo 2 caracteres)',
+        },
+      ],
+    },
+    {
+      id: 'review',
+      type: 'review',
+      title: 'Revisa tu información',
+      instruction: 'Verifica que todo esté correcto antes de confirmar.',
+      audioInstructionId: 'mi_guia_review',
+      alpiMessage: '¡Ya casi terminamos!',
+      alpiMood: 'excited',
+      reviewConfig: {
+        showEditButton: true,
+        confirmationMessage: 'Recuerda que esta es una práctica y no se enviará información real.',
+      },
+    },
+    {
+      id: 'complete',
+      type: 'confirmation',
+      title: '¡Completado!',
+      instruction: 'Has terminado esta práctica.',
+      audioInstructionId: 'mi_guia_complete',
+      alpiMessage: '¡Felicidades!',
+      alpiMood: 'proud',
+    },
+  ],
+};
+```
+
+2. **Regístrala** en `src/data/guides/index.ts` dentro de `registeredGuides`.
+3. **Agrega los textos de audio** correspondientes en `src/lib/instructions.ts` dentro de `instructions`.
 
 ---
 
 ## 📁 Estructura del Proyecto
 
-```
+```text
 pasito/
-├── src/
-│   ├── app/
-│   │   ├── page.tsx                 # Página de bienvenida
-│   │   ├── activity/
-│   │   │   └── page.tsx             # Recorrido guiado (4 pasos)
-│   │   ├── complete/
-│   │   │   └── page.tsx             # Pantalla de finalización
-│   │   ├── api/
-│   │   │   └── speech/
-│   │   │       └── route.ts         # API Route para Polly
-│   │   ├── layout.tsx               # Layout raíz
-│   │   └── globals.css              # Estilos globales + tokens
-│   │
-│   ├── components/
-│   │   ├── ui/                      # Componentes base (Button, Card, SkipLink)
-│   │   ├── activity/
-│   │   │   ├── InstructionCard.tsx  # Tarjeta de instrucciones
-│   │   │   ├── InstructionAudio.tsx # Reproductor de audio accesible
-│   │   │   ├── ProgressIndicator.tsx
-│   │   │   ├── ActivityNavigation.tsx
-│   │   │   ├── DemoRegistrationForm.tsx
-│   │   │   └── ReviewSummary.tsx
-│   │   ├── icons/                   # Iconos SVG personalizados
-│   │   ├── Alpi.tsx                 # Mascota Alpi
-│   │   └── Footer.tsx
-│   │
-│   ├── lib/
-│   │   ├── polly.ts                 # Cliente Amazon Polly
-│   │   └── instructions.ts          # Instrucciones predefinidas (whitelist)
-│   │
-│   ├── hooks/
-│   │   └── useActivity.ts           # Lógica de recorrido guiado
-│   │
-│   └── types/
-│       └── activity.ts              # Tipos TypeScript
-│
+├── docs/                                   # Documentación de arquitectura, diseño y AWS
+│   ├── AWS_CONFIGURATION.md
+│   ├── CREATIVE_IDENTITY.md
+│   ├── DESIGN_TOKENS.md
+│   ├── design.md
+│   ├── requirements.md
+│   └── tasks.md
 ├── public/
 │   └── images/
-│       └── alpi.png                 # Imagen de marca de Alpi
-│
-├── requirements.md                  # Requisitos del proyecto
-├── design.md                        # Documento de diseño y arquitectura
-├── tasks.md                         # Lista de tareas
-├── AWS_CONFIGURATION.md             # Guía de configuración AWS
-└── README.md                        # Este archivo
+│       ├── alpi.png                        # Ilustración principal de Alpi
+│       ├── icon.png                        # Ícono/avatar de Alpi
+│       └── guides/                         # Ilustraciones para tarjetas de guías
+│           ├── cita.png
+│           ├── documentos.png
+│           └── estudiar.png
+├── src/
+│   ├── app/
+│   │   ├── activity/page.tsx               # Recorrido guiado (usa GuideEngine)
+│   │   ├── api/speech/route.ts             # API Route para Amazon Polly
+│   │   ├── complete/page.tsx               # Pantalla de finalización
+│   │   ├── guide/[guideId]/page.tsx        # Página dinámica de guías (+ notFound)
+│   │   ├── guides/page.tsx                 # Catálogo de guías
+│   │   ├── globals.css                     # Tokens de color, tipografía y utilidades
+│   │   ├── layout.tsx                      # Layout raíz e Inter font
+│   │   ├── not-found.tsx                   # Página 404 personalizada
+│   │   └── page.tsx                        # Página de bienvenida
+│   ├── components/
+│   │   ├── activity/                       # Tarjeta de paso, audio, progreso y navegación
+│   │   │   ├── ActivityNavigation.tsx
+│   │   │   ├── InstructionAudio.tsx
+│   │   │   ├── InstructionCard.tsx
+│   │   │   └── ProgressIndicator.tsx
+│   │   ├── guides/                         # Motor reutilizable de guías
+│   │   │   ├── DynamicForm.tsx
+│   │   │   ├── DynamicReview.tsx
+│   │   │   ├── GuideCard.tsx
+│   │   │   ├── GuideEngine.tsx
+│   │   │   └── index.ts
+│   │   ├── icons/                          # Iconos SVG accesibles
+│   │   ├── ui/                             # Button, Card, Breadcrumbs, SkipLink, SuccessModal
+│   │   ├── Alpi.tsx
+│   │   └── Footer.tsx
+│   ├── data/
+│   │   └── guides/                         # Configuración de cada guía + registro
+│   │       ├── appointment-request.tsx
+│   │       ├── course-registration.tsx
+│   │       ├── document-download.tsx
+│   │       └── index.ts
+│   ├── hooks/
+│   │   └── useGuide.ts                     # Estado y validación del motor de guías
+│   ├── lib/
+│   │   ├── instructions.ts                 # Whitelist de textos para Polly
+│   │   └── polly.ts                        # Cliente Amazon Polly (solo servidor)
+│   └── types/
+│       └── guide.ts                        # Tipos TypeScript del sistema de guías
+├── .env.example                            # Plantilla de variables de entorno
+├── next.config.ts
+├── package.json
+└── README.md
 ```
 
 ---
 
-## 🔊 Integración con Amazon Polly
+## 🔊 IDs de Instrucciones Válidos (`src/lib/instructions.ts`)
 
-### Arquitectura
-
-1. **Cliente** (navegador) solicita audio enviando solo un `instructionId`
-2. **Route Handler** (`/api/speech`) valida el ID contra una whitelist
-3. **Servidor** recupera el texto predefinido desde `src/lib/instructions.ts`
-4. **Servidor** invoca Amazon Polly con AWS SDK v3
-5. **Polly** genera audio MP3 con voz neural Mia (es-MX)
-6. **Servidor** convierte el audio a base64 y lo retorna al cliente
-7. **Cliente** reproduce el audio con controles accesibles
-
-```mermaid
-flowchart TD
-    A[Usuario] --> B[Pasito - Next.js]
-    B --> C[Interfaz accesible]
-    C --> D[Instrucciones visuales]
-    C --> E[InstructionAudio]
-    E --> F[API Route Handler]
-    F --> G[Whitelist de instrucciones]
-    G --> H[Amazon Polly Neural]
-    H --> I[Audio MP3]
-    I --> E
-    E --> A
-```
-
-### Seguridad
-
-- ✅ Whitelist de IDs de instrucciones (no acepta texto arbitrario)
-- ✅ Credenciales AWS solo en servidor (default credential provider chain)
-- ✅ No expone credenciales al navegador
-- ✅ Validación de requests
-- ✅ Timeout de 10 segundos
-- ✅ Fallback a texto si falla el audio
-
-### IDs de Instrucciones Válidos
-
-- `welcome` - Bienvenida en homepage
-- `requirements` - Paso 1: Requisitos
-- `form` - Paso 2: Formulario
-- `review` - Paso 3: Revisión
-- `complete` - Pantalla de finalización
+- **Generales y Curso:** `welcome`, `requirements`, `form`, `review`, `complete`
+- **Cita médica:** `appointment_intro`, `appointment_form`, `appointment_date`, `appointment_review`, `appointment_complete`
+- **Descarga de documento:** `document_intro`, `document_id`, `document_select`, `document_review`, `document_complete`
 
 ---
 
-## ♿ Accesibilidad
-
-Pasito cumple con **WCAG 2.1 Nivel AA** y ha sido probado con:
-
-- ✅ Navegación por teclado (Tab, Enter, Espacio, Flechas)
-- ✅ Lector de pantalla NVDA (Windows) y VoiceOver (macOS)
-- ✅ Zoom de texto hasta 200%
-- ✅ Alto contraste (ratio 4.5:1 para texto normal)
-- ✅ Focus rings visibles
-- ✅ Landmarks semánticos (`<main>`, `<nav>`, `<section>`)
-- ✅ ARIA labels y live regions
-- ✅ Audio opcional (nunca requerido para avanzar)
-- ✅ No auto-play de audio
-
----
-
-## 🧪 Testing
-
-### Desarrollo Local
-
-```bash
-# Linting
-npm run lint
-
-# Build de producción
-npm run build
-
-# Ejecutar build
-npm start
-```
-
-### Accesibilidad
-
-- **Lighthouse:** Ejecutar audit de accesibilidad en DevTools
-- **axe DevTools:** Instalar extensión y escanear
-- **Teclado:** Navegar con Tab sin usar mouse
-- **Lector de pantalla:** Probar con NVDA o VoiceOver
-
-### Endpoint de Audio
+## 🧪 Probar el Endpoint de Audio
 
 ```bash
 curl -X POST http://localhost:3000/api/speech \
@@ -305,139 +304,31 @@ Respuesta esperada:
 
 ---
 
-## 🚀 Despliegue en AWS Amplify
-
-### Paso 1: Crear IAM Role para SSR Compute
-
-Ver instrucciones detalladas en [AWS_CONFIGURATION.md](./AWS_CONFIGURATION.md).
-
-Permisos necesarios:
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": ["polly:SynthesizeSpeech"],
-      "Resource": "*"
-    }
-  ]
-}
-```
-
-### Paso 2: Configurar Amplify
-
-1. Ir a **AWS Amplify Console**
-2. **New App** → **Host Web App**
-3. Conectar repositorio Git
-4. Amplify detecta Next.js automáticamente
-5. En **App Settings** → **General** → **Service Role**: seleccionar el IAM Role creado
-6. **(Opcional)** En **Environment Variables** agregar:
-   ```
-   AWS_REGION=us-east-1
-   ```
-7. **Deploy**
-
-### Paso 3: Verificar Deployment
-
-- Revisar logs de build en Amplify Console
-- Verificar que no hay errores de permisos IAM
-- Acceder a la URL pública generada
-- Probar controles de audio en la aplicación
-
----
-
-## 📊 Costos Estimados
-
-### Amazon Polly (Neural Voice)
-
-- **Pricing:** $16.00 por millón de caracteres
-- **Free Tier:** 5M caracteres/mes durante 12 meses
-
-**Estimación para Pasito:**
-- 5 instrucciones × ~100 palabras × 6 caracteres = 3,000 caracteres totales
-- 1,000 usuarios escuchando todas las instrucciones = **$0.048 USD**
-- 10,000 usuarios = **$0.48 USD**
-
-### AWS Amplify Hosting
-
-- **Build:** $0.01/minuto
-- **Hosting:** $0.15/GB servido
-- **SSR Compute:** $0.30/GB-hora
-
-**Estimación para MVP:**
-- ~$0.25/mes + costos de Polly
-
----
-
 ## 🎨 Identidad Visual
 
-### Paleta de Colores
-
-- **Morado:** `#340458` - Estructura y textos principales
-- **Turquesa:** `#14CBC8` - Interacciones y acentos
-- **Amarillo:** `#FFD737` - Alertas y énfasis
-- **Lavanda:** `#F4F0FA` - Fondos suaves
-
-### Mascota: Alpi 🦙
-
-Alpi es una alpaca amigable que acompaña a los usuarios durante todo el recorrido con mensajes de ánimo.
+- **Morado (`#340458`):** estructura y textos principales
+- **Turquesa (`#14CBC8`):** acentos y progreso
+- **Azul (`#004d8a`):** acciones primarias
+- **Amarillo (`#FFD737`):** acciones secundarias y énfasis
+- **Lavanda (`#F4F0FA`):** fondos suaves
 
 ---
 
-## 📝 Licencia
+## 📚 Documentación
 
-Este proyecto fue creado para el Hackathon AWS desde Cero de Código Facilito.
-
-**Desarrollador:** Orli Dum
-**Hackathon:** AWS desde Cero - Código Facilito
-
----
-
-## 🤝 Contribuciones
-
-Este es un proyecto educativo para un hackathon. Si deseas sugerir mejoras:
-
-1. Fork el repositorio
-2. Crea una rama para tu feature (`git checkout -b feature/nueva-caracteristica`)
-3. Commit tus cambios (`git commit -m 'Agrega nueva característica'`)
-4. Push a la rama (`git push origin feature/nueva-caracteristica`)
-5. Abre un Pull Request
+- [Configuración AWS](./docs/AWS_CONFIGURATION.md)
+- [Identidad Creativa](./docs/CREATIVE_IDENTITY.md)
+- [Tokens de Diseño](./docs/DESIGN_TOKENS.md)
+- [Arquitectura y Diseño](./docs/design.md)
+- [Requisitos](./docs/requirements.md)
+- [Tareas](./docs/tasks.md)
 
 ---
 
-## 📚 Documentación Adicional
+## 📝 Licencia y Créditos
 
-- [Requirements](./requirements.md) - Requisitos del proyecto
-- [Design](./design.md) - Arquitectura y decisiones técnicas
-- [Tasks](./tasks.md) - Lista de tareas y progreso
-- [AWS Configuration](./AWS_CONFIGURATION.md) - Guía de configuración AWS
-
----
-
-## 🙏 Agradecimientos
-
-- **Código Facilito** por el Hackathon AWS desde Cero
-- **AWS** por los servicios utilizados (Polly, Amplify)
-- **Next.js Team** por el framework
-- **Tailwind CSS** por el sistema de estilos
-
----
-
-## 📞 Contacto
-
-**Orli Dum**
-Desarrolladora del proyecto
-
-**Hashtags del Hackathon:**
-`#AWSdesdeCero` `#CodigoFacilito` `#Hackathon`
-
----
+Proyecto bajo licencia del repositorio ([LICENSE](./LICENSE)), desarrollado por **Orli Dum** para el **Hackathon AWS — Código Facilito**.
 
 <p align="center">
   <em>Code with heart — Create with soul.</em>
-</p>
-
-<p align="center">
-  © 2026 Pasito · Hackathon AWS — Código Facilito
 </p>

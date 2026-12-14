@@ -20,12 +20,12 @@ export function ProgressIndicator({
 
   return (
     <div className={`w-full ${className}`}>
-      {/* Texto descriptivo */}
-      <div className="flex justify-between items-center mb-2">
-        <span className="text-sm font-semibold text-[var(--color-purple)]">
+      {/* Texto descriptivo - Responsive */}
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-2 mb-2">
+        <span className="text-xs sm:text-sm font-semibold text-[var(--color-purple)] whitespace-nowrap">
           Paso {currentStep} de {totalSteps}
         </span>
-        <span className="text-sm text-[var(--color-purple-light)]">
+        <span className="text-xs sm:text-sm text-[var(--color-purple-light)] whitespace-nowrap">
           {percentage.toFixed(0)}% completado
         </span>
       </div>
@@ -36,8 +36,8 @@ export function ProgressIndicator({
         aria-valuenow={currentStep}
         aria-valuemin={1}
         aria-valuemax={totalSteps}
-        aria-label={`Progreso: paso ${currentStep} de ${totalSteps}`}
-        className="w-full h-3 bg-[var(--color-lavender-dark)] rounded-full overflow-hidden"
+        aria-label={`Progreso: paso ${currentStep} de ${totalSteps}, ${percentage.toFixed(0)} por ciento completado`}
+        className="w-full h-2 sm:h-3 bg-[var(--color-lavender-dark)] rounded-full overflow-hidden"
       >
         <div
           className="h-full bg-gradient-to-r from-[var(--color-turquoise)] to-[var(--color-turquoise-light)] transition-all duration-500 ease-out rounded-full"

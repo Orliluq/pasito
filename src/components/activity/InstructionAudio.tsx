@@ -268,87 +268,93 @@ export function InstructionAudio({
   };
 
   return (
-    <div className={`space-y-3 ${className}`}>
-      {/* Controles de audio */}
-      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-        {/* Botón principal: Play/Pause */}
-        <Button
-          onClick={handleMainButtonClick}
-          disabled={audioState === 'loading'}
-          variant="primary"
-          size="md"
-          className="flex items-center justify-center gap-2"
-          aria-label={getMainButtonLabel()}
-          aria-busy={audioState === 'loading'}
-        >
-          {getMainButtonIcon()}
-          <span className="pointer-events-none">{getMainButtonLabel()}</span>
-        </Button>
+  <div className={`w-full max-w-xl mx-auto flex flex-col items-center gap-3 ${className}`}>
 
-        {/* Botón Stop (solo visible cuando está playing o paused) */}
-        {(audioState === 'playing' || audioState === 'paused') && (
-          <Button
-            onClick={stopAudio}
-            variant="outline"
-            size="md"
-            aria-label="Detener audio"
-            className="flex items-center justify-center gap-2"
-          >
-            <StopIcon size={20} />
-            <span className="pointer-events-none">Detener</span>
-          </Button>
-        )}
+    {/* Controles de audio */}
+    <div className="w-full flex flex-col sm:flex-row flex-wrap gap-3 items-center justify-center">
 
-        {/* Botón Reintentar (solo visible en error) */}
-        {audioState === 'error' && (
-          <Button
-            onClick={retry}
-            variant="outline"
-            size="md"
-            aria-label="Reintentar cargar audio"
-            className="flex items-center justify-center gap-2"
-          >
-            <RefreshIcon size={20} />
-            <span className="pointer-events-none">Reintentar</span>
-          </Button>
-        )}
-      </div>
-
-      {/* Mensaje de estado para lectores de pantalla */}
-      {/* Solo anuncia estados importantes (carga y error), no "reproduciendo" para evitar redundancia con audio de Polly */}
-      <div
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-        className="sr-only"
+      {/* Botón principal: Play/Pause */}
+      <Button
+        onClick={handleMainButtonClick}
+        disabled={audioState === 'loading'}
+        variant="primary"
+        size="md"
+        className="flex items-center justify-center gap-2"
+        aria-label={getMainButtonLabel()}
+        aria-busy={audioState === 'loading'}
       >
-        {audioState === 'loading' && 'Cargando audio, por favor espera.'}
-        {audioState === 'error' && `Error al cargar audio: ${errorMessage}`}
-      </div>
+        {getMainButtonIcon()}
+        <span className="pointer-events-none">
+          {getMainButtonLabel()}
+        </span>
+      </Button>
 
-      {/* Mensaje de error visible */}
-      {audioState === 'error' && (
-        <div
-          role="alert"
-          className="bg-red-50 border-2 border-red-300 rounded-lg p-3 text-sm text-red-800"
+      {/* Botón Stop */}
+      {(audioState === 'playing' || audioState === 'paused') && (
+        <Button
+          onClick={stopAudio}
+          variant="outline"
+          size="md"
+          aria-label="Detener audio"
+          className="flex items-center justify-center gap-2"
         >
-          <p className="font-medium flex items-center gap-2">
-            <AlertIcon size={16} />
-            No se pudo cargar el audio
-          </p>
-          <p className="mt-1">{errorMessage}</p>
-
-          <p className="mt-2 text-xs">
-            El audio es opcional. Puedes continuar leyendo las instrucciones en texto.
-          </p>
-        </div>
+          <StopIcon size={20} />
+          <span className="pointer-events-none">Detener</span>
+        </Button>
       )}
 
-      {/* Recordatorio de texto fallback */}
-      <div className="text-xs text-[var(--color-purple-light)] italic flex items-center gap-2">
-        <LightbulbIcon size={16} />
-        El audio es opcional. Todas las instrucciones están disponibles en texto.
-      </div>
+      {/* Botón Reintentar */}
+      {audioState === 'error' && (
+        <Button
+          onClick={retry}
+          variant="outline"
+          size="md"
+          aria-label="Reintentar cargar audio"
+          className="flex items-center justify-center gap-2"
+        >
+          <RefreshIcon size={20} />
+          <span className="pointer-events-none">Reintentar</span>
+        </Button>
+      )}
     </div>
-  );
-}
+
+    {/* Mensaje de estado para lectores de pantalla */}
+    <div
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      className="sr-only"
+    >
+      {audioState === 'loading' && 'Cargando audio, por favor espera.'}
+      {audioState === 'error' && `Error al cargar audio: ${errorMessage}`}
+    </div>
+
+    {/* Mensaje de error visible */}
+    {audioState === 'error' && (
+      <div
+        role="alert"
+        className="w-full bg-red-50 border-2 border-red-300 rounded-lg p-3 text-sm text-red-800"
+      >
+        <p className="font-medium flex items-center gap-2">
+          <AlertIcon size={16} />
+          No se pudo cargar el audio
+        </p>
+
+        <p className="mt-1">{errorMessage}</p>
+
+        <p className="mt-2 text-xs">
+          El audio es opcional. Puedes continuar leyendo las instrucciones en texto.
+        </p>
+      </div>
+    )}
+
+    {/* Recordatorio de texto fallback */}
+    <div className="w-full text-xs text-[var(--color-purple-light)] italic flex items-center justify-center gap-2 text-center">
+      <LightbulbIcon size={16} />
+      <span>
+        El audio es opcional. Todas las instrucciones están disponibles en texto.
+      </span>
+    </div>
+
+  </div>
+)}
